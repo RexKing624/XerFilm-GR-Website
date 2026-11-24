@@ -20,7 +20,7 @@ const password = ref(''), passwordError = ref(false), decryptionKey = shallowRef
 const allowed = computed(() => props.verified && !!release.value && !release.value.downloadSuspended && (!release.value.testRelease || acceptedTest.value) && (selectedVariant.value === 'standard' || acceptedEnhanced.value));
 let controller, attempt = 0;
 const shortVersion = item => item.installationVersion.split('.').slice(0, 2).join('.');
-const baseLabel = item => (item.legacy ? labels.value.earlier : item.standard.selectionMinimumVersion ? labels.value.currentFrom : labels.value.current).replace('{version}', item.standard.selectionMinimumVersion || item.baseVersion);
+const baseLabel = item => (item.legacy ? labels.value.earlier : item.standard.testRelease ? labels.value.testCurrent : item.standard.selectionMinimumVersion ? labels.value.currentFrom : labels.value.current).replace('{version}', item.standard.selectionMinimumVersion || item.baseVersion);
 const versionSummary = item => labels.value.identify.replace('{standard}', shortVersion(item.standard)).replace('{enhanced}', shortVersion(item.enhanced));
 const upgradeNote = computed(() => labels.value.upgradeNote.replace('{legacy}', props.families.find(item => item.legacy)?.baseVersion || ''));
 function cancel() { controller?.abort(); controller = undefined; attempt++; busy.value = false; unlocking.value = false; status.value = ''; progress.value = 0; emit('busy', false); }
@@ -61,10 +61,10 @@ onBeforeUnmount(resetDownload);
   <p class="firmware-enhanced-policy" role="note">{{ labels.enhancedPolicy }}</p>
   <p v-for="item in families.filter(item => item.standard.downloadSuspended)" :key="`suspended-${item.id}`" class="firmware-downgrade-warning" role="alert" data-testid="base-suspension-notice">{{ labels.suspensionNote.replace('{version}',item.baseVersion) }}</p>
   <fieldset class="firmware-choice-step"><legend><span>01</span>{{ labels.chooseBase }}</legend><p class="firmware-step-help">{{ labels.baseHelp }}</p>
-   <div class="firmware-base-options">
+   <div class="firmware-base-options" :class="{'has-test':families.length > 2}" :style="{'--firmware-base-columns':families.length}">
     <label v-for="item in families" :key="item.id" class="firmware-choice-card" :class="{selected:selectedBase === item.id,suspended:item.standard.downloadSuspended}" :data-testid="`base-${item.id}`">
      <input v-model="selectedBase" type="radio" name="firmware-base" :value="item.id" :disabled="baseBusy || item.standard.downloadSuspended"><span class="firmware-radio" aria-hidden="true"></span>
-     <span class="firmware-choice-content"><small>{{ labels.baseVersion }} · <span class="firmware-release-channel" :class="{'is-test':item.standard.testRelease}" :data-testid="`channel-${item.id}`">{{ item.standard.downloadSuspended ? labels.suspended : item.standard.testRelease ? labels.test : labels.stable }}</span></small><strong>{{ baseLabel(item) }}</strong><span>{{ versionSummary(item) }}</span></span>
+     <span class="firmware-choice-content"><small>{{ labels.baseVersion }} · <span class="firmware-release-channel" :class="{'is-test':item.standard.testRelease}" :data-testid="`channel-${item.id}`">{{ item.standard.downloadSuspended ? labels.suspended : item.standard.testRelease ? labels.test : labels.stable }}</span></small><strong :aria-label="baseLabel(item)"><template v-if="item.standard.testRelease">{{ item.baseVersion }}<span class="firmware-test-base-label">{{ language === 'en' ? ` (${labels.test})` : `（${labels.test}）` }}</span></template><template v-else>{{ baseLabel(item) }}</template></strong><span>{{ versionSummary(item) }}</span></span>
     </label>
    </div><p class="firmware-version-help">{{ labels.versionHelp }}</p>
   </fieldset>

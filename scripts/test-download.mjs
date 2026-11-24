@@ -36,3 +36,5 @@ try{
 }finally{globalThis.fetch=realFetch;}
 await import('./test-test-downloads.mjs');
 await import('./test-firmware-bases.mjs');
+
+await import('./test-test-bases.mjs');

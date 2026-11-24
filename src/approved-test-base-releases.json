@@ -1,0 +1,50 @@
+{
+  "gr3:standard": {
+    "version": "V3.12",
+    "hardwareTested": false,
+    "testRelease": true,
+    "identity": [
+      "2.21-R1",
+      "2.21",
+      "fwdc239b.bin",
+      "89f076a4b551814b4e03891c2f6ca6fd8bf84969ac1d931da42f30da8fd56284"
+    ],
+    "transportSha256": "4bcfb40a9a6d9943d63cf398aaef808231cfdb7b790a2c7404c4ef2d49ae3a88"
+  },
+  "gr3:enhanced": {
+    "version": "V3.12",
+    "hardwareTested": false,
+    "testRelease": true,
+    "identity": [
+      "2.21-R1-H",
+      "2.22",
+      "fwdc239b.bin",
+      "8a2caf2ecd1ad3eecd252952bdd0df7ad361e6db99823bb3187d0b14113ad627"
+    ],
+    "transportSha256": "7e7e93d454a1b3bb2866c642b93a00528606c218845a94f89f645482e190a09e"
+  },
+  "gr3x:standard": {
+    "version": "V3.12",
+    "hardwareTested": false,
+    "testRelease": true,
+    "identity": [
+      "1.71-R1",
+      "1.71",
+      "fwdc243b.bin",
+      "78aae9d6780a33300540869a742455c8e3ed51f7e2f7f9aa4340cdd67ea470a8"
+    ],
+    "transportSha256": "aad8a9caa7ee40ad57b7c2e877c4434aada15fddd57a13a1abdd71d47a354a6f"
+  },
+  "gr3x:enhanced": {
+    "version": "V3.12",
+    "hardwareTested": false,
+    "testRelease": true,
+    "identity": [
+      "1.71-R1-H",
+      "1.72",
+      "fwdc243b.bin",
+      "ef5dc315883b76d0a6c3c4c651436092eba93a8141284297b9e2117011fb1ddf"
+    ],
+    "transportSha256": "1b577fe15b151d60b1ceba35d6c6f054f300abc512637ec47a30ec2a9a0844dd"
+  }
+}

@@ -31,10 +31,13 @@ for (const name of ['LICENSE.txt']) if (!(await stat(new URL(name, base))).size)
 const latestBases = JSON.parse(await readFile(new URL('../src/latest-base-releases.json', import.meta.url)));
 const latestPins = JSON.parse(await readFile(new URL('../src/approved-latest-base-releases.json', import.meta.url)));
 if (Object.keys(latestBases).sort().join(',') !== 'gr3,gr3x,gr4') throw new Error('Latest-base releases must cover all three models');
-for (const [model, variants] of Object.entries(latestBases)) {
+const testBases = JSON.parse(await readFile(new URL('../src/test-base-releases.json', import.meta.url)));
+const testPins = JSON.parse(await readFile(new URL('../src/approved-test-base-releases.json', import.meta.url)));
+if (Object.keys(testBases).sort().join(',') !== 'gr3,gr3x') throw new Error('New test bases must cover III and IIIx');
+for (const [model, variants, pins] of [...Object.entries(latestBases).map(([m,v])=>[m,v,latestPins]), ...Object.entries(testBases).map(([m,v])=>[m,v,testPins])]) {
   if (Object.keys(variants).sort().join(',') !== 'enhanced,standard') throw new Error('Each latest base requires a standard/enhanced pair');
   for (const [variant, release] of Object.entries(variants)) {
-    const pin = latestPins[`${model}:${variant}`];
+    const pin = pins[`${model}:${variant}`];
     const testing = pin?.testRelease === true;
     if (!pin || !release.releaseApproved || release.hardwareTested !== pin.hardwareTested || release.version !== pin.version || release.downloadVariant !== variant || !!release.testRelease !== testing || pin.testRelease !== testing || !!release.encryption !== testing || JSON.stringify([release.internalVersion, release.installationVersion, release.filename, release.sha256]) !== JSON.stringify(pin.identity)) throw new Error('Latest-base approval mismatch: '+model+'/'+variant);
     if (testing && (release.encryption.algorithm !== 'AES-GCM' || release.encryption.kdf !== 'PBKDF2' || release.encryption.iterations < 210000 || release.downloadSize !== release.size + 16 || release.transportSha256 !== pin.transportSha256 || release.statisticsVersion !== 'V3.12-test')) throw new Error('Latest-base test protection mismatch: '+model+'/'+variant);
@@ -51,8 +54,8 @@ for (const [model, variants] of Object.entries(latestBases)) {
     console.log(`${model} official ${release.baseVersion} ${variant}: ${testing ? 'encrypted test assets and approved BIN identity' : 'exact approved BIN'} verified.`);
   }
 }
-const latestFiles = new Set(Object.values(latestBases).flatMap(v=>Object.values(v).flatMap(r=>r.parts.map(p=>p.file))));
-for (const name of await readdir(base)) if (/^firmware-gr(?:3|4)-v3\.12-base/.test(name) && !latestFiles.has(name)) throw new Error('Unreferenced latest-base test asset exposed: '+name);
+const latestFiles = new Set([...Object.values(latestBases),...Object.values(testBases)].flatMap(v=>Object.values(v).flatMap(r=>r.parts.map(p=>p.file))));
+for (const name of await readdir(base)) if (/^firmware-gr(?:3x?|4)-v3\.12-base/.test(name) && !latestFiles.has(name)) throw new Error('Unreferenced latest-base test asset exposed: '+name);
 
 const exposed = (await readdir(base)).filter(name => /source|源码|verification/i.test(name));
 if (exposed.length) throw new Error(`Source archives must not be deployed: ${exposed.join(', ')}`);

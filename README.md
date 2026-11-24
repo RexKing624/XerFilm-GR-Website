@@ -4,6 +4,19 @@
 
 [社群与摄影作品](https://filmgr.xergnik.com/community/) · [胶片工作室](https://filmgr.xergnik.com/community/studio/)
 
+## GR III 2.21 / GR IIIx 1.71 test bases — 2026-11-24
+
+The download drawer keeps its two stable base choices and adds a third, rightmost
+`2.21（测试版）` / `1.71（测试版）` choice for GR III / GR IIIx. Each test base
+has Standard and Enhanced variants. Reading confirmations, test participation
+consent and password verification are required before downloading. Switching bases,
+variants or withdrawing consent clears the unlocked state. Test assets use the
+existing PBKDF2/AES-GCM download flow; plaintext firmware is verified against the
+independently checked BIN SHA-256 after decryption. Standard installation versions
+are 2.21 / 1.71; Enhanced are 2.22 / 1.72. These are pending camera testing.
+Existing stable firmware and the GR IV choices remain available. Test downloads
+use their own revisions and `V3.12-test` statistics entries.
+
 ## Highlight performance and INFO icon test builds — 2026-10-28
 
 GR IV / HDF v62, GR III / HDF R41 and GR IIIx / HDF R40 are available in their password-gated test sections labeled “高光提速与 INFO 修复测试版” with their build numbers. These retain the corrected 27 looks, share the v61 highlight optimization, and display installed author/user icons in INFO, including direct playback startup. Standard and Enhanced are mutually exclusive side-by-side choices; only the selected BIN download appears after the existing reading confirmations, test acknowledgement and successful password verification.

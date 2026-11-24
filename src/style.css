@@ -211,6 +211,11 @@ body:has(.photography-gallery){min-width:0}
 .firmware-choice-step legend>span{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);letter-spacing:.08em}
 .firmware-step-help{color:var(--muted);font-size:12px;line-height:1.9;margin:9px 0 18px}
 .firmware-base-options,.firmware-variant-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.firmware-base-options{grid-template-columns:repeat(var(--firmware-base-columns,2),minmax(0,1fr))}
+.firmware-base-options.has-test .firmware-choice-card{padding:16px 10px;gap:10px;flex-direction:column;align-items:flex-start}
+.firmware-base-options.has-test .firmware-choice-content{width:100%}
+.firmware-base-options.has-test .firmware-choice-content>strong{font-size:20px}
+.firmware-test-base-label{display:block;white-space:nowrap;font-size:.85em}
 .firmware-choice-card{position:relative;display:flex;align-items:flex-start;gap:13px;min-width:0;border:1px solid var(--line);padding:22px 18px;cursor:pointer;background:var(--panel);transition:background .15s,border-color .15s}
 .firmware-choice-card:hover{border-color:var(--muted)}
 .firmware-choice-card.selected{border-color:var(--accent);background:var(--soft)}
@@ -242,7 +247,8 @@ body:has(.photography-gallery){min-width:0}
 .firmware-file-checksum summary{cursor:pointer;line-height:1.8}
 .firmware-file-checksum code{display:block;overflow-wrap:anywhere;line-height:1.9;margin-top:8px}
 .firmware-choice-pending{font-size:12px;line-height:1.8;text-align:center;color:var(--muted);margin:28px 0 12px;padding:20px 0;border-top:1px solid var(--line)}
-@media(max-width:540px){.firmware-base-options{gap:10px}.firmware-choice-card{padding:18px 12px;gap:9px}.firmware-choice-content>strong{font-size:20px}.firmware-choice-step legend{font-size:16px}.firmware-variant-options{grid-template-columns:1fr}.firmware-variant-options .firmware-choice-content{gap:5px}.firmware-variant-hint{max-width:35ch}}
+@media(max-width:540px){.firmware-base-options{gap:10px;grid-template-columns:1fr}.firmware-choice-card{padding:18px 12px;gap:9px}.firmware-choice-content>strong{font-size:20px}.firmware-choice-step legend{font-size:16px}.firmware-variant-options{grid-template-columns:1fr}.firmware-variant-options .firmware-choice-content{gap:5px}.firmware-variant-hint{max-width:35ch}}
+@media(max-width:540px){.firmware-base-options.has-test .firmware-choice-card{flex-direction:row;padding:18px 12px;gap:9px}.firmware-base-options.has-test .firmware-test-base-label{display:inline-block}}
 .firmware-enhanced-policy{font-size:12px;line-height:1.9;color:var(--warm);margin-top:17px;font-weight:550}
 .firmware-downgrade-warning,.firmware-choice-content>.firmware-downgrade-warning{font-size:12px;line-height:1.8;color:var(--warm);font-weight:650;margin-top:8px}
 .firmware-release-channel{color:var(--accent)}.firmware-release-channel.is-test,.firmware-test-note{color:var(--warm)}.firmware-test-note{font-size:12px;line-height:1.9;margin-bottom:16px}.firmware-test-ack{margin-top:18px}
