@@ -12,7 +12,8 @@ function environment(){
  return {db,START_DATE:'2026-10-25',ALLOWED_ORIGIN:'https://filmgr.xergnik.com',ADMIN_TOKEN:'test-only-private-admin-token-with-32-chars',DB:{prepare(sql){let args=[];return{bind(...a){args=a;return this},async run(){return db.prepare(sql).run(...args)},async all(){return{results:db.prepare(sql).all(...args)}}}},async batch(q){return Promise.all(q.map(x=>x.all()))}}};
 }
 const request=e=>new Request('https://stats.test/api/downloads',{method:'POST',headers:{Origin:'https://filmgr.xergnik.com','Content-Type':'application/json'},body:JSON.stringify(e)});
-const asset={kind:'author',model:'author',variant:'author',version:String(packs[0].version),revision:packs[0].id,sha256:packs[0].sha256};
+const currentPack=packs.find(p=>p.id==='camera-classics');
+const asset={kind:'author',model:'author',variant:'author',version:String(currentPack.version),revision:currentPack.id,sha256:currentPack.sha256};
 const stats=env=>handleRequest(new Request('https://stats.test/api/stats?from=2026-10-25',{headers:{Authorization:'Bearer '+env.ADMIN_TOKEN}}),env);
 
 test('verified author downloads are idempotent and isolated from firmware, community and Studio totals',async()=>{
@@ -21,11 +22,25 @@ test('verified author downloads are idempotent and isolated from firmware, commu
  for(let i=0;i<2;i++)assert.equal((await handleRequest(request(event),env)).status,200);
  const data=await(await stats(env)).json();
  assert.equal(data.author.period.total,1);assert.equal(data.author.summary.total,1);assert.equal(data.author.summary.today,1);
- assert.deepEqual(data.author.downloads,[{package_id:packs[0].id,version:String(packs[0].version),sha256:packs[0].sha256,count:1}]);
+ assert.deepEqual(data.author.downloads,[{package_id:currentPack.id,version:String(currentPack.version),sha256:currentPack.sha256,count:1}]);
  assert.equal(data.summary.combinedTotal,0);assert.equal(data.studio.summary.total,0);assert.deepEqual(data.kinds,[]);
  for(const table of ['downloads','studio_exports','public_counters'])assert.equal(env.db.prepare('SELECT COUNT(*) n FROM '+table).get().n,0);
  assert.equal((await handleRequest(request({eventId:randomUUID(),asset}),env)).status,200);
  assert.equal((await(await stats(env)).json()).author.summary.total,2);
+ env.db.close();
+});
+
+test('Camera Classics remains separate from retired CP200 history',async()=>{
+ const env=environment(),retired=packs.find(p=>p.id==='colorplus200');
+ assert.equal(currentPack.published,true);assert.equal(retired.published,false);
+ env.db.prepare('INSERT INTO author_downloads VALUES(?,?,?,?,?,?)').run(randomUUID(),'2026-10-25',new Date().toISOString(),retired.id,String(retired.version),retired.sha256);
+ const legacy={...asset,revision:retired.id,version:String(retired.version),sha256:retired.sha256};
+ assert.ok(validAsset(legacy),'In-flight reports from old pages remain valid');
+ assert.equal((await handleRequest(request({eventId:randomUUID(),asset}),env)).status,200);
+ const data=await(await stats(env)).json();
+ assert.equal(data.author.summary.total,2);
+ assert.deepEqual(data.author.downloads.map(row=>row.package_id).sort(),['camera-classics','colorplus200']);
+ assert.equal(env.db.prepare('SELECT COUNT(*) n FROM author_downloads WHERE package_id=?').get(retired.id).n,1);
  env.db.close();
 });
 

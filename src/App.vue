@@ -16,6 +16,8 @@ import FirmwareDownloadSelector from './FirmwareDownloadSelector.vue';
 import TestFirmwareDownload from './TestFirmwareDownload.vue';
 import testReleases from './test-releases.json';
 import CommunityGallery from './CommunityGallery.vue';
+import AuthorPackDownload from './AuthorPackDownload.vue';
+import authorPacks from './author-packs.json';
 import FirmwareChoices from './FirmwareChoices.vue';
 import DateStamp from './DateStamp.vue';
 import StudioEditor from './StudioEditor.vue';
@@ -103,8 +105,9 @@ let controller;
 let downloadAttempt = 0;
 let lastFocus;
 const heroFilms = [films[11], films[0], films[10], films[6], films[16], films[14]];
-const filmFamilyCount = films.length;
-const filmLookCount = films.reduce((count, film) => count + Math.max(1, film.variants.length), 0);
+const supplementalPacks = authorPacks.filter(pack => pack.published !== false);
+const filmFamilyCount = films.length + supplementalPacks.reduce((count, pack) => count + pack.familyCount, 0);
+const filmLookCount = films.reduce((count, film) => count + Math.max(1, film.variants.length), 0) + supplementalPacks.reduce((count, pack) => count + pack.lookCount, 0);
 const mockEnabled = ref([true, true, true, true, true, false]);
 const selectedMock = ref(2);
 const stampExamples=[
@@ -238,7 +241,7 @@ onBeforeUnmount(() => { stopEngagement?.(); window.removeEventListener('hashchan
      <div class="feature-top"><div><span class="tiny-number">01—</span><h3>{{ t.filmTitle }}</h3></div><img class="entry-icon" :src="filmIcon(732)" alt="FILM"></div>
      <p class="feature-copy">{{ t.filmDesc }}</p>
      <div class="film-strip"><div v-for="film in heroFilms" :key="film.name"><img :src="filmIcon(film.icon)" :alt="film.name"><span>{{ film.name }}</span></div></div>
-     <div class="film-feature-bottom"><div class="stats"><span><b>{{ filmFamilyCount }}</b>{{ t.familyUnit }}</span><span><b>{{ filmLookCount }}</b>{{ t.lookUnit }}</span></div><button class="outlined" @click="openDrawer('films')">{{ t.viewFilms }} <span aria-hidden="true">↗</span></button></div>
+     <div class="film-feature-bottom"><div class="stats"><span><b>{{ filmFamilyCount }}</b>{{ t.familyUnit }}</span><span><b>{{ filmLookCount }}</b>{{ t.lookUnit }}</span></div><AuthorPackDownload v-for="pack in supplementalPacks" :key="pack.id" :pack="pack" :language="language" :asset-base="assetBase" /><button class="outlined" @click="openDrawer('films')">{{ t.viewFilms }} <span aria-hidden="true">↗</span></button></div>
      <div class="curated"><span aria-hidden="true">↳</span><div class="curated-copy"><strong>{{ t.curatedTitle }}</strong><p>{{ t.curated }}</p><small>{{ ct.compatibility }}</small></div><div class="curated-actions"><a class="outlined community-entry" href="/community/">{{ ct.explore }} <span aria-hidden="true">↗</span></a></div></div>
     </section>
     <section class="interaction-feature"><div class="interaction-copy"><span class="tiny-number">02—</span><h3>{{ t.adjTitle }}</h3><p>{{ t.adjDesc }}</p><h4>{{ t.listTitle }}</h4><p>{{ t.listDesc }}</p></div><div class="camera-demo"><div class="demo-title"><img :src="filmIcon(732)" alt="FILM"><span>FILM LIST</span><span class="demo-dot"></span></div><p class="demo-caption">{{ t.demo }}</p><div class="demo-grid"><button v-for="(film,i) in heroFilms" :key="film.name" :class="{ selected:selectedMock === i, off:!mockEnabled[i] }" :aria-label="film.name" :aria-pressed="mockEnabled[i]" @click="selectedMock = i; mockEnabled[i] = !mockEnabled[i]"><img :src="filmIcon(film.icon)" :alt="film.name"><span v-if="mockEnabled[i]" class="demo-check">✓</span></button></div><div class="demo-bottom"><span>{{ heroFilms[selectedMock].name }}</span><span>OK <b>↵</b></span></div></div><div class="adj-how-to"><h4>{{ t.adjHowTitle }}</h4><p><span>{{ t.adjHowDesc }}</span> <span class="adj-how-note">{{ t.adjHowNote }}</span></p></div></section>

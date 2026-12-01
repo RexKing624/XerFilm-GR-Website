@@ -1,6 +1,7 @@
 [
   {
     "id": "colorplus200",
+    "published": false,
     "name": "ColorPlus200",
     "version": "1",
     "requiredFirmware": "V3.11",
@@ -9,5 +10,20 @@
     "icon": "author-packs/ColorPlus200.png",
     "sha256": "cfdbba28a4aa50fbdc47541439a214c839fd8a04a0bcda1fa56f671b0f33e313",
     "bytes": 20719
+  },
+  {
+    "id": "camera-classics",
+    "published": true,
+    "name": "Camera Classics",
+    "version": "1",
+    "requiredFirmware": "V3.12",
+    "familyCount": 1,
+    "lookCount": 3,
+    "looks": ["Ricoh GR II", "Leica M9", "Sigma DP2M"],
+    "download": "author-packs/Camera-Classics.zip",
+    "filename": "XerFilm-GR-Camera-Classics.zip",
+    "icon": "author-packs/Camera-Classics.png",
+    "sha256": "aca6eaf43b1d4d63b5986f21d34ee6e8e36e7e79e1741e289b558e7f7a90f65b",
+    "bytes": 39675
   }
 ]
