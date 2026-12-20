@@ -31,8 +31,10 @@ Vite 的 commerce API 代理指向本地后端，原有统计 API 仍采用原�
 原网站 `test:downloads`、`test:original-restore`、构建及 SEO 检查继续保留。
 
 ```sh
-XERFILM_ACCEPTANCE_FILE=/absolute/path/to/backend/private/测试验收资料.json npm run test:commerce
+XERFILM_ACCEPTANCE_FILE=/absolute/path/to/backend/private/e2e-access.json npm run test:commerce
 ```
+
+自动化后端必须使用后端 `setup-e2e.mjs` 生成的独立测试密钥和测试 D1/R2；前端以 `VITE_COMMERCE_API_URL=http://127.0.0.1:8790` 在 5197 启动。不得将 5196 的手工验收作者配置用于自动化。
 
 浏览器测试使用独立的 Chrome 无头进程，不读取日常浏览器的登录数据。
 CI 如要运行此测试，应生成仅供隔离测试的 D1/R2 和测试签名配置，不得加载生产密钥。
