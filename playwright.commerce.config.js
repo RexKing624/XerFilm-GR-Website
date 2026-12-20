@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({testDir:'test/commerce',workers:1,fullyParallel:false,timeout:30000,reporter:[['list'],['json',{outputFile:'artifacts/commerce-browser-results.json'}]],use:{baseURL:process.env.COMMERCE_TEST_URL||'http://127.0.0.1:5196',headless:true,launchOptions:{executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'},screenshot:'only-on-failure'},outputDir:'artifacts/commerce-browser'});

@@ -194,3 +194,9 @@ All three new-base download sections now show a model-specific old-user restore 
 The stock firmware drawer has two numbered sections: Ricoh-hosted ZIPs for IV1.21 / III2.20 / IIIx1.70, then the unchanged local older-stock BIN backups. Official links are pinned to exact versioned files, not the moving support pages (which now advertise III2.21 / IIIx1.71). All three remote ZIPs were fetched and CRC-checked, and their contained BINs matched archived originals before adding the links. No new stock firmware binary is hosted here.
 
 Both official redirects and backup downloads use the existing high-risk reset/restart warning, a fresh full ten-second monotonic wait, then a required acknowledgement. The gate is keyed by source/model/version; confirmation cannot carry across actions. Official redirects open only from the post-confirmation handler and are not recorded as completed checksum-verified downloads. The backup checksum/save/statistics path and all XerFilm firmware files are unchanged. Chinese, English and Japanese are synchronized.
+
+## Commerce V1.0 acceptance branch — 2026-12-20
+
+See [COMMERCE.md](COMMERCE.md) for the integrated colour store, guest redemption,
+one-time device transfer, administrator CRUD and private backend. This branch is
+for isolated acceptance only; live payments and production DNS are unchanged.

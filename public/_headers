@@ -1,0 +1,15 @@
+/store*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+/redeem
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/recover
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/success
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/admin
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

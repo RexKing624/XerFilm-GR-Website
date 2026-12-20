@@ -14,13 +14,15 @@
     "test:photography": "node scripts/test-photography.mjs",
     "test:summary": "node --test public-summary/test/*.test.mjs",
     "test:publisher": "node --test statistics/test/publisher.test.mjs scripts/test-promotion.mjs",
-    "test:seo": "node scripts/test-seo.mjs"
+    "test:seo": "node scripts/test-seo.mjs",
+    "test:commerce": "playwright test -c playwright.commerce.config.js"
   },
   "dependencies": {
     "fflate": "0.8.2",
     "vue": "3.5.22"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-vue": "5.2.4",
     "vite": "5.4.21"
   },

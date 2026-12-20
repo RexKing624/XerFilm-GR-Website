@@ -91,3 +91,7 @@ public-summary/.wrangler/
 
 # Stable BIN chunks materialized by the authenticated release workflow.
 !public/downloads/firmware-gr*-v*-*.part*
+
+artifacts/
+playwright-report/
+test-results/

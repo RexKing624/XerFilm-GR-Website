@@ -40,5 +40,6 @@ export default defineConfig({
     },
   }],
   base: '/',
-  server:{proxy:{'/api/firmware-total':{target:new URL(JSON.parse(readFileSync(resolve('src/public-summary-config.json'),'utf8')).endpoint).origin,changeOrigin:true}}},
+  build:{target:'es2022'},
+  server:{proxy:{'/api/products':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/health':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/checkout':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/order':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/license':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/admin':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/delivery':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/media':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/free':{target:'http://127.0.0.1:8789',changeOrigin:true},'/api/firmware-total':{target:new URL(JSON.parse(readFileSync(resolve('src/public-summary-config.json'),'utf8')).endpoint).origin,changeOrigin:true}}},
 });
