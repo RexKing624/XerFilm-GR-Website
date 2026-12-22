@@ -1,6 +1,6 @@
 export const communityCopy = {
  zh: {
-  homeNav:'固件',communityNav:'社群',studioNav:'制作',siteNavigation:'网站导航',
+  homeNav:'固件',communityNav:'社群',storeNav:'商店',studioNav:'制作',siteNavigation:'网站导航',
   make:'制作自己的效果', submit:'投稿分享', view:'查看详情', downloadShort:'下载', close:'关闭',
   submitTitle:'把你的颜色，分享出来。', submitIntro:'先用 XerFilm 胶片工作室制作并导出效果包，再把以下内容一起发给我。审核整理后，会以你的头像和名称发布到社群。',
   submitRequirements:[
@@ -27,7 +27,7 @@ export const communityCopy = {
   file: '文件', scene: '示例照片', version: '包版本', creatorNote: 'XerFilm GR 作者',
  },
  en: {
-  homeNav:'Firmware',communityNav:'Community',studioNav:'Studio',siteNavigation:'Site navigation',
+  homeNav:'Firmware',communityNav:'Community',storeNav:'Store',studioNav:'Studio',siteNavigation:'Site navigation',
   make:'Create a look', submit:'Submit a look', view:'View details', downloadShort:'Download', close:'Close',
   submitTitle:'Share your colours.', submitIntro:'Create and export your look in XerFilm Studio, then email me the items below. After review, your look can appear here with your avatar and display name.',
   submitRequirements:[
@@ -54,7 +54,7 @@ export const communityCopy = {
   file: 'File', scene: 'Sample photo', version: 'Pack revision', creatorNote: 'Creator of XerFilm GR',
  },
  ja: {
-  homeNav:'ファームウェア',communityNav:'コミュニティ',studioNav:'制作',siteNavigation:'サイト内ナビゲーション',
+  homeNav:'ファームウェア',communityNav:'コミュニティ',storeNav:'ストア',studioNav:'制作',siteNavigation:'サイト内ナビゲーション',
   make:'自分の色を作る',submit:'ルックを投稿',view:'詳細を見る',downloadShort:'ダウンロード',close:'閉じる',
   submitTitle:'あなたの色を、みんなへ。',submitIntro:'XerFilm Studio でルックを作成・書き出し、以下の内容をメールで送ってください。確認後、アバターと表示名を添えてコミュニティに掲載します。',
   submitRequirements:[

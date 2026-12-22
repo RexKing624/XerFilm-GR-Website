@@ -11,7 +11,7 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '
 // Keep firmware URLs behind the existing application's reading confirmations.
 function initialContent(pathname) {
   const t = copy.zh, ct = communityCopy.zh, page = pageSeo(pathname);
-  const nav = '<nav aria-label="网站导航"><a href="/">固件</a> / <a href="/community/">社群</a> / <a href="/community/studio/">制作</a></nav>';
+  const nav = '<nav aria-label="网站导航"><a href="/">固件</a> / <a href="/community/">社群</a> / <a href="https://shop.xergnik.com/">商店</a> / <a href="/community/studio/">制作</a></nav>';
   let content;
   if (pathname === '/') {
     const films = JSON.parse(readFileSync(resolve('src/films.json'), 'utf8'));
