@@ -256,3 +256,10 @@ body:has(.photography-gallery){min-width:0}
 
 .original-source-section{margin-top:28px}.original-source-section+.original-source-section{border-top:1px solid var(--line);margin-top:38px;padding-top:30px}.original-section-title{display:flex;align-items:baseline;gap:12px;font-size:22px;font-weight:500;line-height:1.5}.original-section-title>span{font:11px ui-monospace,monospace;color:var(--accent)}.original-section-intro{font-size:12px;line-height:1.9;color:var(--muted);margin-top:12px}
 @media(max-width:650px){.original-firmware-grid{grid-template-columns:minmax(0,1fr)}.original-firmware-card>.outlined{white-space:normal}}
+
+/* Film discovery keeps the shop and personal creation equally accessible. */
+.curated.film-discovery{grid-template-columns:18px minmax(0,1fr)}
+.film-discovery-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
+.film-discovery-links .text-link{display:inline-flex;align-items:center;gap:10px;line-height:1.8}
+.film-discovery-links .text-link>span{font-size:15px;line-height:1}
+@media(max-width:650px){.curated.film-discovery{grid-template-columns:18px minmax(0,1fr)}.film-discovery-links{gap:10px 22px}}
