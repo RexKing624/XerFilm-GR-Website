@@ -26,7 +26,6 @@ try{
    assert.ok(info.frameDesc.includes('1:1')&&!info.frameDesc.includes('4433'));
    const enhanced=model==='gr4'?c:c.enhancedModels[model];assert.ok(enhanced.enhancedTestNote.includes(variants[1].version));
    assert.equal(c.checks.length,4);assert.ok(c.originalRestoreTitle&&c.officialUpdateNotice&&c.resetWarning);assert.equal(c.originalFirmwareURL,undefined);
-   assert.equal(c.modelReleases.gr4.sourceURL,'https://github.com/lemonadesaltbagel/GR4-GF2Unlock');
   }
  }
  assert.deepEqual(originals.map(r=>[r.id,r.version,r.filename]),[['gr3','2.10','fwdc239b.bin'],['gr3x','1.60','fwdc243b.bin'],['gr4','1.11','fwdc248b.bin']]);

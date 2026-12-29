@@ -1,12 +1,12 @@
 {
   "release.json": {
     "identity": [
-      "v62",
+      "v62-GN-R8",
       "1.11",
       "fwdc248b.bin",
-      "501d8f199b926ac2970fb30f62168a5ac537a128366fba615eda6e6c0130a7cf"
+      "395b3cf88acfcc7dea904ab836efd374a2ae091e771fbee6a644e9513d6ac182"
     ],
-    "version": "V3.12",
+    "version": "V3.13",
     "hardwareTested": true
   },
   "enhanced-release.json": {

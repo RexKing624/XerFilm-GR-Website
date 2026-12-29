@@ -3,7 +3,7 @@ export const copy = {
     "enhancedIntro": "所有增强版仅在普通版无法安装时使用。请先尝试对应基底的普通版。",
     "enhancedTitle": "增强型固件",
     "enhancedWarning": "仅在普通版无法安装时使用",
-    "enhancedTestNote": "包含 GR IV V3.12 的全部功能；增强版调整安装版本号，功能与普通版相同。",
+    "enhancedTestNote": "GN Auto Flash 提供于 1.11 普通版及 1.21 普通／增强版。1.11 增强版维持 V3.12。",
     "enhancedAck": "基础版安装失败，申请下载增强型固件。",
     "enhancedDownloadFile": "下载增强型 .bin 固件",
     "projectSource": "网站源码",
@@ -163,16 +163,13 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF · 原厂 1.11 及以下 / 1.20 及以上（当前适配基底 1.21），下载时选择对应基底",
-        "note": "V3.12：改善胶片色彩表现。 加快高光模拟处理与照片回放。 修复补充胶片在回放 INFO 中的图标显示。",
-        "changesTitle": "V3.12 更新",
+        "note": "V3.13：新增 GN Auto Flash，支持 GN 设置与曝光可控项。适用于 1.11 普通版和 1.21 普通／增强版。",
+        "changesTitle": "V3.13 更新",
         "changes": [
-          "改善胶片色彩表现。",
-          "加快高光模拟处理与照片回放。",
-          "修复补充胶片在回放 INFO 中的图标显示。"
+          "新增 GN Auto Flash，可设置闪光指数 GN。",
+          "支持选择手动控制光圈、快门或 ISO，保存时同步 ISO 自动／手动状态。"
         ],
-        "frameDesc": "原机、645、67、XPan、1:1，可在设置或独立 ADJ 入口中选择。取景保留完整 3:2 画面，半透明蒙版与加粗白线标出裁切范围。JPG 按所选比例裁切，RAW 保留完整画面。",
-        "sourceLabel": "闪光功能项目来源：GR4-GF2Unlock ↗",
-        "sourceURL": "https://github.com/lemonadesaltbagel/GR4-GF2Unlock"
+        "frameDesc": "原机、645、67、XPan、1:1，可在设置或独立 ADJ 入口中选择。取景保留完整 3:2 画面，半透明蒙版与加粗白线标出裁切范围。JPG 按所选比例裁切，RAW 保留完整画面。"
       },
       "gr3": {
         "compatible": "RICOH GR III / HDF · 原厂 2.10 及以下 / 2.20 / 2.21（测试版），下载时选择对应基底",
@@ -245,7 +242,7 @@ export const copy = {
     "enhancedIntro": "Try the standard build for the matching official base first. All enhanced builds are only for cameras that cannot install the standard build.",
     "enhancedTitle": "Enhanced firmware",
     "enhancedWarning": "Use only if the standard build cannot be installed",
-    "enhancedTestNote": "Includes all GR IV V3.12 features. The enhanced build changes the installation version; its features match the standard build.",
+    "enhancedTestNote": "GN Auto Flash is available in 1.11 standard and both 1.21 builds. The 1.11 enhanced build remains V3.12.",
     "enhancedAck": "The standard firmware failed to install. I request the enhanced build.",
     "enhancedDownloadFile": "Download enhanced .bin",
     "projectSource": "Website source",
@@ -393,16 +390,13 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF · official 1.11 or earlier / 1.20 or later (current adapted base: 1.21); select the matching base when downloading",
-        "note": "V3.12：Improve film colour rendering. Speed up highlight simulation processing and photo playback. Fix add-on film icons in playback INFO.",
-        "changesTitle": "V3.12 UPDATE",
+        "note": "V3.13: GN Auto Flash with guide-number settings and selectable exposure controls. Available for 1.11 standard and both 1.21 builds.",
+        "changesTitle": "V3.13 UPDATE",
         "changes": [
-          "Improve film colour rendering.",
-          "Speed up highlight simulation processing and photo playback.",
-          "Fix add-on film icons in playback INFO."
+          "Add GN Auto Flash with adjustable flash guide number.",
+          "Choose manual aperture, shutter or ISO controls; saving synchronizes automatic/manual ISO."
         ],
-        "frameDesc": "Original, 645, 67, XPan and 1:1, available in settings or a dedicated ADJ entry. Live view keeps the full 3:2 image, with a translucent mask and thick white crop borders. JPG is cropped; RAW retains the full image.",
-        "sourceLabel": "Flash feature project: GR4-GF2Unlock ↗",
-        "sourceURL": "https://github.com/lemonadesaltbagel/GR4-GF2Unlock"
+        "frameDesc": "Original, 645, 67, XPan and 1:1, available in settings or a dedicated ADJ entry. Live view keeps the full 3:2 image, with a translucent mask and thick white crop borders. JPG is cropped; RAW retains the full image."
       },
       "gr3": {
         "compatible": "RICOH GR III / HDF · official 2.10 or earlier / 2.20 / 2.21 (test build); select the matching base when downloading",
@@ -475,7 +469,7 @@ export const copy = {
     "enhancedIntro": "対応する純正ベースの通常版を先にお試しください。拡張版は、通常版を導入できない場合のみ使用してください。",
     "enhancedTitle": "拡張ファームウェア",
     "enhancedWarning": "通常版を導入できない場合のみ使用",
-    "enhancedTestNote": "GR IV V3.12 の全機能を含みます。拡張版はインストール用バージョンを変更し、機能は通常版と同じです。",
+    "enhancedTestNote": "GN Auto Flash は 1.11 通常版と 1.21 通常／拡張版で利用できます。1.11 拡張版は V3.12 のままです。",
     "enhancedAck": "通常版をインストールできなかったため、拡張版のダウンロードを希望します。",
     "enhancedDownloadFile": "拡張版 .bin をダウンロード",
     "projectSource": "サイトのソース",
@@ -623,16 +617,13 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF・純正 1.11 以下 / 1.20 以上（現在の対応ベース：1.21）。ダウンロード時に対応するベースを選択",
-        "note": "V3.12：フィルムの色表現を改善。 ハイライト処理と写真の再生を高速化。 追加フィルムの再生 INFO アイコンを修正。",
-        "changesTitle": "V3.12 更新内容",
+        "note": "V3.13：GN 設定と露出の手動操作項目を備えた GN Auto Flash を追加。1.11 通常版と 1.21 通常／拡張版に対応。",
+        "changesTitle": "V3.13 更新内容",
         "changes": [
-          "フィルムの色表現を改善。",
-          "ハイライト処理と写真の再生を高速化。",
-          "追加フィルムの再生 INFO アイコンを修正。"
+          "GN Auto Flash を追加。フラッシュのガイドナンバーを設定できます。",
+          "絞り・シャッター・ISO の手動操作項目を選択でき、保存時に ISO の自動／手動設定を切り替えます。"
         ],
-        "frameDesc": "純正、645、67、XPan、1:1を設定または独立したADJ項目から選択。全体の3:2ライブビューに半透明マスクと太い白線で範囲を表示。JPGのみクロップし、RAWは全画面を保持。",
-        "sourceLabel": "フラッシュ機能の出典：GR4-GF2Unlock ↗",
-        "sourceURL": "https://github.com/lemonadesaltbagel/GR4-GF2Unlock"
+        "frameDesc": "純正、645、67、XPan、1:1を設定または独立したADJ項目から選択。全体の3:2ライブビューに半透明マスクと太い白線で範囲を表示。JPGのみクロップし、RAWは全画面を保持。"
       },
       "gr3": {
         "compatible": "RICOH GR III / HDF・純正 2.10 以下 / 2.20 / 2.21（テスト版）。ダウンロード時に対応するベースを選択",
