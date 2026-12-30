@@ -5,7 +5,7 @@ import {loadFirmware,unlockFirmware} from '../src/download.js';
 import {copy} from '../src/i18n.js';
 const root=new URL('../',import.meta.url),readJSON=async n=>JSON.parse(await readFile(new URL('src/'+n,root)));
 const sets=await readJSON('test-base-releases.json'),pins=await readJSON('approved-test-base-releases.json');
-const expected={gr3:['2.21','2.22','fwdc239b.bin','c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4','fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb'],gr3x:['1.71','1.72','fwdc243b.bin','884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b','4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06']};
+const expected={gr3:['2.21','2.22','fwdc239b.bin','18ef3aea80d7e845f09044f4c5841cf0978f3f5e935ac17f23b34bc399d4e17e','939bbe325b8c81ea7cc32ed4b2133f676dcf96a7cead6e1f87426742a3f87d39'],gr3x:['1.71','1.72','fwdc243b.bin','f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610','a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2']};
 const hash=b=>createHash('sha256').update(b).digest('hex'),realFetch=globalThis.fetch;let calls=0;
 globalThis.fetch=async(url,{signal}={})=>{calls++;signal?.throwIfAborted();return new Response(await readFile(new URL(String(url).replace(/^\.\//,'public/'),root)));};
 try{

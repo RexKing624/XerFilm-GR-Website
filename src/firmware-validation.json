@@ -24,52 +24,52 @@
   "gr3x:1.71": {
     "baseVersion": "1.71",
     "version": "V3.12",
-    "revision": "1.71-GN-R8-INFO-R1",
-    "offlineChecks": 115122,
+    "revision": "1.71-GN-R8-MENU-R2",
+    "offlineChecks": 116482,
     "startupAndMemoryPassed": true,
     "independentBinDecodePassed": true,
     "firmware": [
       {
         "variant": "standard",
-        "sha256": "884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b",
-        "size": 38637976,
-        "rtosSha256": "af5150d6f1c212ef5a19100e768426f0ecdc6a7b05eb6bd0e616da07ddbd42ec",
-        "transportSha256": "b4eeef0da47e5116c813198ae6acdd746696f9be920d2ce32599b86a70fec56a",
-        "downloadSize": 38637992
+        "sha256": "f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610",
+        "size": 38662552,
+        "rtosSha256": "7c8b3cacef47c1f02ee7d6f4b2136aaa926e9c0594215e0384625ad5de884378",
+        "transportSha256": "1787f8601e78787a1e2711d2af65c5852f041da8e2dbbac6d51cb8149844cb15",
+        "downloadSize": 38662568
       },
       {
         "variant": "enhanced",
-        "sha256": "4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06",
-        "size": 38659424,
-        "rtosSha256": "7c2253acb96c5f18accc7ae93119eddefa4ad0ca0f27332af49c54e370123b7a",
-        "transportSha256": "845b731c77b278f3b4cdb56949e9f72c92f6f0d37665d425911bc4ba9515de61",
-        "downloadSize": 38659440
+        "sha256": "a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2",
+        "size": 38684000,
+        "rtosSha256": "e15f83c78fe84e331784dfe80f56335c48d70b8de7f0336209edf0126bc8b191",
+        "transportSha256": "55b11fb26867806f1103f9d1f964484f1c23c7f4ee651d869a67b26199af32b6",
+        "downloadSize": 38684016
       }
     ]
   },
   "gr3:2.21": {
     "baseVersion": "2.21",
     "version": "V3.12",
-    "revision": "2.21-GN-R8-INFO-R1",
-    "offlineChecks": 115122,
+    "revision": "2.21-GN-R8-MENU-R2",
+    "offlineChecks": 116482,
     "startupAndMemoryPassed": true,
     "independentBinDecodePassed": true,
     "firmware": [
       {
         "variant": "standard",
-        "sha256": "c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4",
-        "size": 38637968,
-        "rtosSha256": "214ed4c0a4e48c8b557a2f6ed0cac5fd05eeda991dbca41bb5dc5d8e452ed857",
-        "transportSha256": "564fb634c679788e830ae75c3fa7739059beb5fb3acff87b1b77bc60306a448d",
-        "downloadSize": 38637984
+        "sha256": "18ef3aea80d7e845f09044f4c5841cf0978f3f5e935ac17f23b34bc399d4e17e",
+        "size": 38662548,
+        "rtosSha256": "956277b8d0b8252142eaf81f8a2a93556db7caeb63fab3f18f20f08281431347",
+        "transportSha256": "99348a7388832daa8dab2923bd0d93874ca8c767cd7cc62895827efd51ec2b23",
+        "downloadSize": 38662564
       },
       {
         "variant": "enhanced",
-        "sha256": "fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb",
-        "size": 38659424,
-        "rtosSha256": "2b0f0765c4e8365e24001049a545607fdec52d5ea46e88061b033db39187e495",
-        "transportSha256": "2dbc8f620c1cfd059c7c05950b684f74b3be668c8016b7827ad810cfa8c4d545",
-        "downloadSize": 38659440
+        "sha256": "939bbe325b8c81ea7cc32ed4b2133f676dcf96a7cead6e1f87426742a3f87d39",
+        "size": 38684000,
+        "rtosSha256": "10943d753289e7d00c8e338c28b8c0a5ec94a90670300dc9726b686c68b679b7",
+        "transportSha256": "64f7e74cc93fbaac295f516c4a15b96f13275dff7179fe80e1bb7285b406b372",
+        "downloadSize": 38684016
       }
     ]
   }

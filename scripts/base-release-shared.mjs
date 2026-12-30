@@ -7,9 +7,9 @@ export const baseReleaseNotes = {
 };
 
 export const gr3xBaseReleaseNotes={
- zh:['新增 GN Auto Flash，支持可控项与保存时的 ISO 自动／手动切换。','GN 图标与数值随 DISP 顶部信息一同隐藏，保留原有 GF-2 模式。','修复回放详细信息页中 Std 与胶片图标重叠，普通照片恢复原生显示。'],
- en:['Add GN Auto Flash with selectable manual controls and automatic/manual ISO switching on save.','Hide the GN indicator with DISP top information and retain the original GF-2 mode.','Fix overlapping Standard and film icons in playback INFO; native photographs retain their original display.'],
- ja:['GN Auto Flash を追加。手動操作項目の選択と保存時の ISO 自動／手動切り替えに対応。','GN 表示は DISP の上部情報と一緒に非表示となり、従来の GF-2 モードも保持。','再生 INFO の Std とフィルムアイコンの重なりを修正。通常の写真は純正表示に戻ります。'],
+ zh:['新增 GN Auto Flash，支持可控项与保存时的 ISO 自动／手动切换。','GN 图标与数值随 DISP 顶部信息一同隐藏，保留原有 GF-2 模式。','修复回放详细信息页中 Std 与胶片图标重叠，普通照片恢复原生显示。','修复退出 XerFilm GR 后，程序线、闪光灯等原生菜单中文字与图标重叠的问题。'],
+ en:['Add GN Auto Flash with selectable manual controls and automatic/manual ISO switching on save.','Hide the GN indicator with DISP top information and retain the original GF-2 mode.','Fix overlapping Standard and film icons in playback INFO; native photographs retain their original display.','Restore cached native menu row layouts after leaving XerFilm GR, fixing overlapping text and icons.'],
+ ja:['GN Auto Flash を追加。手動操作項目の選択と保存時の ISO 自動／手動切り替えに対応。','GN 表示は DISP の上部情報と一緒に非表示となり、従来の GF-2 モードも保持。','再生 INFO の Std とフィルムアイコンの重なりを修正。通常の写真は純正表示に戻ります。','XerFilm GR 終了後に純正メニューの行配置を復元し、文字とアイコンの重なりを修正。'],
 };
 export const baseReleasePolicies={
  gr4:{baseVersion:'1.21',filename:'fwdc248b.bin',installations:['1.21','1.22'],stableBases:['1.21'],access:'open',selection:{selectionMinimumVersion:'1.20'}},

@@ -2,107 +2,107 @@
   "gr3": {
     "standard": {
       "version": "V3.12",
-      "internalVersion": "2.21-GN-R8-INFO-R1",
+      "internalVersion": "2.21-GN-R8-MENU-R2",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "standard",
       "baseVersion": "2.21",
       "installationVersion": "2.21",
       "camera": "GR III / HDF",
       "filename": "fwdc239b.bin",
-      "size": 38637968,
-      "sha256": "c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4",
+      "size": 38662548,
+      "sha256": "18ef3aea80d7e845f09044f4c5841cf0978f3f5e935ac17f23b34bc399d4e17e",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
       "testAccess": "password",
       "releaseDate": "2026-12-30",
-      "validationReference": "GR3-2.21-GN-R8-INFO-R1",
+      "validationReference": "GR3-2.21-GN-R8-MENU-R2",
       "testSummary": {
-        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
-        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
-        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+        "zh": "GN Auto Flash 可控项、ISO 切换及 DISP 隐藏；保留 GF-2。修复回放图标重叠，以及退出 XerFilm GR 后原生菜单叠字。",
+        "en": "GN Auto controls, ISO switching and DISP hiding; GF-2 retained. Fixes playback icon overlap and native menu text overlap after leaving XerFilm GR.",
+        "ja": "GN Auto 操作項目・ISO 切り替え・DISP 非表示に対応し、GF-2 を保持。再生アイコンと XerFilm GR 終了後の純正メニューの文字重なりを修正。"
       },
-      "downloadSize": 38637984,
-      "transportSha256": "564fb634c679788e830ae75c3fa7739059beb5fb3acff87b1b77bc60306a448d",
+      "downloadSize": 38662564,
+      "transportSha256": "99348a7388832daa8dab2923bd0d93874ca8c767cd7cc62895827efd51ec2b23",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "EvCboHafkiUqn4FBs6rVqQ==",
-        "iv": "EQ85xn+BbyuNuWhy",
+        "salt": "EqlfvLaaVY/VA7P4r63Rqg==",
+        "iv": "cfT/LiJJz3Z79cwz",
         "check": {
-          "iv": "1Xwico/zam7Hb4yd",
-          "ciphertext": "8sRBBRJ7+GXqD6hwck0w02Owjy34WHqzUKpl/ofRKszKjVMYgzoGrV6d8dX6FG9Cag=="
+          "iv": "p3kjmIWnQNN6o2eT",
+          "ciphertext": "96U8ClDOvgpxoGN9yaK4znwxPCkm1QVJVhk85z+1ntAjah30GkXXqCCYeefvnF2Q8w=="
         }
       },
       "parts": [
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-standard-c84a7632.part1",
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-standard-18ef3aea.part1",
           "size": 16777216,
-          "sha256": "444506bf67a38134aebe56f0439bb0cee94eb83c744fa0c35bf002304cbc6cb7"
+          "sha256": "231294dc22ce73f8c16c7426512e5f8b30bc7d7d02baa0cb0bda1fc5c9e18e59"
         },
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-standard-c84a7632.part2",
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-standard-18ef3aea.part2",
           "size": 16777216,
-          "sha256": "f21257df38e85742d456497eeba11d0606875780c238b295c23c57a0289ab237"
+          "sha256": "048f37593726b482110dfb48df3be54ac75b0c7755584e7f044bae77c9036fba"
         },
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-standard-c84a7632.part3",
-          "size": 5083552,
-          "sha256": "0b322e30ecef7a2f6c09d8b76184362e05f7ba6851e93dfc03b5aac49c76d1bd"
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-standard-18ef3aea.part3",
+          "size": 5108132,
+          "sha256": "df169d1916d2dde52710c844c036a9cc5946ae14d70809a3d1657d9961de274e"
         }
       ]
     },
     "enhanced": {
       "version": "V3.12",
-      "internalVersion": "2.21-GN-R8-INFO-R1-H",
+      "internalVersion": "2.21-GN-R8-MENU-R2-H",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "enhanced",
       "baseVersion": "2.21",
       "installationVersion": "2.22",
       "camera": "GR III / HDF",
       "filename": "fwdc239b.bin",
-      "size": 38659424,
-      "sha256": "fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb",
+      "size": 38684000,
+      "sha256": "939bbe325b8c81ea7cc32ed4b2133f676dcf96a7cead6e1f87426742a3f87d39",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
       "testAccess": "password",
       "releaseDate": "2026-12-30",
-      "validationReference": "GR3-2.21-GN-R8-INFO-R1",
+      "validationReference": "GR3-2.21-GN-R8-MENU-R2",
       "testSummary": {
-        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
-        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
-        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+        "zh": "GN Auto Flash 可控项、ISO 切换及 DISP 隐藏；保留 GF-2。修复回放图标重叠，以及退出 XerFilm GR 后原生菜单叠字。",
+        "en": "GN Auto controls, ISO switching and DISP hiding; GF-2 retained. Fixes playback icon overlap and native menu text overlap after leaving XerFilm GR.",
+        "ja": "GN Auto 操作項目・ISO 切り替え・DISP 非表示に対応し、GF-2 を保持。再生アイコンと XerFilm GR 終了後の純正メニューの文字重なりを修正。"
       },
-      "downloadSize": 38659440,
-      "transportSha256": "2dbc8f620c1cfd059c7c05950b684f74b3be668c8016b7827ad810cfa8c4d545",
+      "downloadSize": 38684016,
+      "transportSha256": "64f7e74cc93fbaac295f516c4a15b96f13275dff7179fe80e1bb7285b406b372",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "8avki1mqM4UV2XHl75Tosw==",
-        "iv": "VDdR2PngnZfIhmpx",
+        "salt": "kRPQzciDyWtdKN0iOBhqqA==",
+        "iv": "QtLKZshPiCwY4jqp",
         "check": {
-          "iv": "RfI3upnlNnLJo/P0",
-          "ciphertext": "ITBJZvOyb2pHeHnQK2NRpczLCoV1d4QW86zBVMz7KhoX8hPNFeLuNvwjNnXnXxVK8w=="
+          "iv": "fQ054qAv5h0LMV6g",
+          "ciphertext": "Go5Wqcrz1ufebMxokfq5UJvm/QT9h8AixlEWLKnKE3/+4hOLLwf7bphQbSjRDW1lxg=="
         }
       },
       "parts": [
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-enhanced-fce000e3.part1",
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-enhanced-939bbe32.part1",
           "size": 16777216,
-          "sha256": "3c00df3e2189156280b165cf5d86320ef039e1c3021f7d20ecf5adc10291f0f4"
+          "sha256": "425e4020048d444c49c700179a35eaa6c6613cbbc9fe5ca44831d36ca196ce5a"
         },
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-enhanced-fce000e3.part2",
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-enhanced-939bbe32.part2",
           "size": 16777216,
-          "sha256": "41fbc4c44299b23848286638fa9113191cc489a0048f2dcf961c0fd06e1c96b3"
+          "sha256": "5c7a22107c05749f317e27efa2141e951551ab181622af13804fd8cb0abf2b7a"
         },
         {
-          "file": "firmware-gr3-v3.12-base221-gn-r8-info-r1-test-enhanced-fce000e3.part3",
-          "size": 5105008,
-          "sha256": "1bcbc5dc4a7ac5d63d9246d138da2f28f3696e9376aff249a84c4e615e2ae81b"
+          "file": "firmware-gr3-v3.12-base221-gn-r8-menu-r2-test-enhanced-939bbe32.part3",
+          "size": 5129584,
+          "sha256": "00c7b0ec9deee87785a74102ab404046c77d4c6a50b67e43c3368f74e63a57ee"
         }
       ]
     }
@@ -110,107 +110,107 @@
   "gr3x": {
     "standard": {
       "version": "V3.12",
-      "internalVersion": "1.71-GN-R8-INFO-R1",
+      "internalVersion": "1.71-GN-R8-MENU-R2",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "standard",
       "baseVersion": "1.71",
       "installationVersion": "1.71",
       "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38637976,
-      "sha256": "884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b",
+      "size": 38662552,
+      "sha256": "f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
       "testAccess": "password",
       "releaseDate": "2026-12-30",
-      "validationReference": "GR3X-1.71-GN-R8-INFO-R1",
+      "validationReference": "GR3X-1.71-GN-R8-MENU-R2",
       "testSummary": {
-        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
-        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
-        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+        "zh": "GN Auto Flash 可控项、ISO 切换及 DISP 隐藏；保留 GF-2。修复回放图标重叠，以及退出 XerFilm GR 后原生菜单叠字。",
+        "en": "GN Auto controls, ISO switching and DISP hiding; GF-2 retained. Fixes playback icon overlap and native menu text overlap after leaving XerFilm GR.",
+        "ja": "GN Auto 操作項目・ISO 切り替え・DISP 非表示に対応し、GF-2 を保持。再生アイコンと XerFilm GR 終了後の純正メニューの文字重なりを修正。"
       },
-      "downloadSize": 38637992,
-      "transportSha256": "b4eeef0da47e5116c813198ae6acdd746696f9be920d2ce32599b86a70fec56a",
+      "downloadSize": 38662568,
+      "transportSha256": "1787f8601e78787a1e2711d2af65c5852f041da8e2dbbac6d51cb8149844cb15",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "04QJ2pLDO1z6I0MUAdKyDw==",
-        "iv": "413ma9sLUfoQGWon",
+        "salt": "wjcW3PBC9QPCBzlc1MD7Xg==",
+        "iv": "Edmo0AKK6zN5v1zP",
         "check": {
-          "iv": "JBzu9BfpVtcGli6K",
-          "ciphertext": "4FOQMq5P3f6eydirFdBihw6o6whbvKL24mlNKMxAsBmV0+t+JnD/osJYHqsO/9MWaqE="
+          "iv": "FFK6WCSL9TW3ikyN",
+          "ciphertext": "+GntQ9Db/wga75ZzwSUiEJi/iJNwCACyS77A5zAYkrehEvg+7MlRsXzpyYCqWegCYSE="
         }
       },
       "parts": [
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part1",
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-standard-f3f16c29.part1",
           "size": 16777216,
-          "sha256": "70258802945bd517ea32a69ed31bfd07285fd312fb5424f1cd0485dcb5c15416"
+          "sha256": "84e535dd2ea9d869096d96a91bda83d47d903db85c08433568e18affa10d5a1c"
         },
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part2",
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-standard-f3f16c29.part2",
           "size": 16777216,
-          "sha256": "9565cdbde67228d8b9de93ed9f810992817bb60d889491bd056b4172ae94aea1"
+          "sha256": "095c090ae97bebc4409cf17f03253e497b052b3183a6dd94d64a981518a08428"
         },
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part3",
-          "size": 5083560,
-          "sha256": "d4105c1f9faa83005aec997167e536fc22a91148124f2c036679a24c6ffa14bb"
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-standard-f3f16c29.part3",
+          "size": 5108136,
+          "sha256": "38b5fe3566fc9021c50e0b00485303924ad8e513b99d10591e8ead8987f16b8b"
         }
       ]
     },
     "enhanced": {
       "version": "V3.12",
-      "internalVersion": "1.71-GN-R8-INFO-R1-H",
+      "internalVersion": "1.71-GN-R8-MENU-R2-H",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "enhanced",
       "baseVersion": "1.71",
       "installationVersion": "1.72",
       "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38659424,
-      "sha256": "4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06",
+      "size": 38684000,
+      "sha256": "a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
       "testAccess": "password",
       "releaseDate": "2026-12-30",
-      "validationReference": "GR3X-1.71-GN-R8-INFO-R1",
+      "validationReference": "GR3X-1.71-GN-R8-MENU-R2",
       "testSummary": {
-        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
-        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
-        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+        "zh": "GN Auto Flash 可控项、ISO 切换及 DISP 隐藏；保留 GF-2。修复回放图标重叠，以及退出 XerFilm GR 后原生菜单叠字。",
+        "en": "GN Auto controls, ISO switching and DISP hiding; GF-2 retained. Fixes playback icon overlap and native menu text overlap after leaving XerFilm GR.",
+        "ja": "GN Auto 操作項目・ISO 切り替え・DISP 非表示に対応し、GF-2 を保持。再生アイコンと XerFilm GR 終了後の純正メニューの文字重なりを修正。"
       },
-      "downloadSize": 38659440,
-      "transportSha256": "845b731c77b278f3b4cdb56949e9f72c92f6f0d37665d425911bc4ba9515de61",
+      "downloadSize": 38684016,
+      "transportSha256": "55b11fb26867806f1103f9d1f964484f1c23c7f4ee651d869a67b26199af32b6",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "pIIGZCzld0zAsYm1EGRR9w==",
-        "iv": "vXpcDhgoeOCsaNw1",
+        "salt": "N8Hig4cobFpX3S4fXikYlQ==",
+        "iv": "EliYjnFPltpRX2hb",
         "check": {
-          "iv": "fMr+95bj7zLjYTpl",
-          "ciphertext": "4HJAv8VMLRKjqG4RZtOdGBskx8hxzTQVM36RCJGUq7QjhKUaY/vS1uAJT5xsv8i69DQ="
+          "iv": "MhUcHlkBRafeUOEP",
+          "ciphertext": "XhmUA5zQzMGXsX6377I8NxqKWEVeUfmCUQDB5XxflVEiTJjboGT0IHBbGUNSrlLrotk="
         }
       },
       "parts": [
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part1",
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-enhanced-a799eef3.part1",
           "size": 16777216,
-          "sha256": "942ef296d1d918a0a40d0c5b2b6dd30ff0786fd05a86acea320f86275a926bcc"
+          "sha256": "d7c7e1ea626ad2886850bceff42276ac5261e4972389670489d29fbb8e2cd47a"
         },
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part2",
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-enhanced-a799eef3.part2",
           "size": 16777216,
-          "sha256": "c1d66ce833d83db200a3ce74d08eff425ed1e4083fe817c30ea3a1de7a2dd6dd"
+          "sha256": "8e2af625bf081e9041653a205a85c0f5ed0042b3119787c1d82757e44d915beb"
         },
         {
-          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part3",
-          "size": 5105008,
-          "sha256": "7babbb1e956d3c6509ee6dae2a4849c2fdc10439c8dd1ddfad0c7f3e4fc866d8"
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-menu-r2-test-enhanced-a799eef3.part3",
+          "size": 5129584,
+          "sha256": "69738fde570c341caaa1460d8be073a6e087881573518d3032aa2b5d715b4404"
         }
       ]
     }
