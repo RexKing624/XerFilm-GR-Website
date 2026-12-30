@@ -3,7 +3,7 @@ export const copy = {
     "enhancedIntro": "所有增强版仅在普通版无法安装时使用。请先尝试对应基底的普通版。",
     "enhancedTitle": "增强型固件",
     "enhancedWarning": "仅在普通版无法安装时使用",
-    "enhancedTestNote": "V3.13 GN Auto Flash 正式版目前提供于 1.11 普通版和增强版；1.21 的 V3.13 测试中，正式下载仍为 V3.12。",
+    "enhancedTestNote": "V3.13 GN Auto Flash 已正式提供于 1.11 与 1.21 的普通版和增强版；增强版仅在对应普通版无法安装时使用。",
     "enhancedAck": "基础版安装失败，申请下载增强型固件。",
     "enhancedDownloadFile": "下载增强型 .bin 固件",
     "projectSource": "网站源码",
@@ -163,7 +163,7 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF · 原厂 1.11 及以下 / 1.20 及以上（当前适配基底 1.21），下载时选择对应基底",
-        "note": "V3.13：新增 GN Auto Flash，支持 GN 设置与曝光可控项。正式提供于 1.11 普通版和增强版；1.21 的 V3.13 测试中，正式版仍为 V3.12。",
+        "note": "V3.13：新增 GN Auto Flash，可设置闪光指数 GN。 支持选择手动控制光圈、快门或 ISO，保存时同步 ISO 自动／手动状态。",
         "changesTitle": "V3.13 更新",
         "changes": [
           "新增 GN Auto Flash，可设置闪光指数 GN。",
@@ -242,7 +242,7 @@ export const copy = {
     "enhancedIntro": "Try the standard build for the matching official base first. All enhanced builds are only for cameras that cannot install the standard build.",
     "enhancedTitle": "Enhanced firmware",
     "enhancedWarning": "Use only if the standard build cannot be installed",
-    "enhancedTestNote": "V3.13 GN Auto Flash is stable for the 1.11 standard and enhanced builds. V3.13 for 1.21 is under testing; its stable downloads remain V3.12.",
+    "enhancedTestNote": "V3.13 GN Auto Flash is stable for standard and enhanced builds of both 1.11 and 1.21. Use enhanced only if the matching standard build cannot be installed.",
     "enhancedAck": "The standard firmware failed to install. I request the enhanced build.",
     "enhancedDownloadFile": "Download enhanced .bin",
     "projectSource": "Website source",
@@ -390,7 +390,7 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF · official 1.11 or earlier / 1.20 or later (current adapted base: 1.21); select the matching base when downloading",
-        "note": "V3.13: GN Auto Flash with guide-number settings and selectable exposure controls. Stable for both 1.11 builds. V3.13 for 1.21 is under testing; stable downloads remain V3.12.",
+        "note": "V3.13：Add GN Auto Flash with adjustable flash guide number. Choose manual aperture, shutter or ISO controls; saving synchronizes automatic/manual ISO.",
         "changesTitle": "V3.13 UPDATE",
         "changes": [
           "Add GN Auto Flash with adjustable flash guide number.",
@@ -469,7 +469,7 @@ export const copy = {
     "enhancedIntro": "対応する純正ベースの通常版を先にお試しください。拡張版は、通常版を導入できない場合のみ使用してください。",
     "enhancedTitle": "拡張ファームウェア",
     "enhancedWarning": "通常版を導入できない場合のみ使用",
-    "enhancedTestNote": "V3.13 GN Auto Flash の正式版は 1.11 の通常版・拡張版です。1.21 の V3.13 はテスト中で、正式版の配布は V3.12 のままです。",
+    "enhancedTestNote": "V3.13 GN Auto Flash は 1.11 と 1.21 の通常版・拡張版で正式提供しています。拡張版は対応する通常版を導入できない場合のみ使用してください。",
     "enhancedAck": "通常版をインストールできなかったため、拡張版のダウンロードを希望します。",
     "enhancedDownloadFile": "拡張版 .bin をダウンロード",
     "projectSource": "サイトのソース",
@@ -617,7 +617,7 @@ export const copy = {
     "modelReleases": {
       "gr4": {
         "compatible": "RICOH GR IV / HDF・純正 1.11 以下 / 1.20 以上（現在の対応ベース：1.21）。ダウンロード時に対応するベースを選択",
-        "note": "V3.13：GN 設定と露出の手動操作項目を備えた GN Auto Flash を追加。1.11 の通常版・拡張版で正式提供。1.21 の V3.13 はテスト中で、正式版は V3.12 です。",
+        "note": "V3.13：GN Auto Flash を追加。フラッシュのガイドナンバーを設定できます。 絞り・シャッター・ISO の手動操作項目を選択でき、保存時に ISO の自動／手動設定を切り替えます。",
         "changesTitle": "V3.13 更新内容",
         "changes": [
           "GN Auto Flash を追加。フラッシュのガイドナンバーを設定できます。",

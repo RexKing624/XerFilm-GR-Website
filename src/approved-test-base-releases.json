@@ -46,29 +46,5 @@
       "ef5dc315883b76d0a6c3c4c651436092eba93a8141284297b9e2117011fb1ddf"
     ],
     "transportSha256": "1b577fe15b151d60b1ceba35d6c6f054f300abc512637ec47a30ec2a9a0844dd"
-  },
-  "gr4:standard": {
-    "version": "V3.13",
-    "hardwareTested": false,
-    "testRelease": true,
-    "testAccess": "open",
-    "identity": [
-      "1.21-GN-R8",
-      "1.21",
-      "fwdc248b.bin",
-      "4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba"
-    ]
-  },
-  "gr4:enhanced": {
-    "version": "V3.13",
-    "hardwareTested": false,
-    "testRelease": true,
-    "testAccess": "open",
-    "identity": [
-      "1.21-GN-R8-H",
-      "1.22",
-      "fwdc248b.bin",
-      "5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad"
-    ]
   }
 }

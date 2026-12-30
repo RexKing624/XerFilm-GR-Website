@@ -1,0 +1,40 @@
+{
+  "id": "92e5e92d-4771-4bdc-921b-6f0c264bd4bc",
+  "model": "gr4",
+  "target": "latest-base",
+  "baseVersion": "1.21",
+  "revision": "1.21-GN-R8",
+  "version": "V3.13",
+  "withdrawnVersion": "V3.12",
+  "verificationId": "0dc17f20-2b58-462d-8652-fdbaf7b89bb5",
+  "sourceCommit": "edacefc36039198092b375c3ad1fbc86b6caf411",
+  "sourceSnapshot": "ac1d6706ac12d856d93837a5bcd51a71879ef6cdfd513716f9efc9bbf8698f2e",
+  "publishedAt": "2026-12-30T08:42:40.947Z",
+  "firmware": [
+    {
+      "variant": "standard",
+      "revision": "1.21-GN-R8",
+      "sha256": "4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba"
+    },
+    {
+      "variant": "enhanced",
+      "revision": "1.21-GN-R8-H",
+      "sha256": "5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad"
+    }
+  ],
+  "changes": {
+    "zh": [
+      "新增 GN Auto Flash，可设置闪光指数 GN。",
+      "支持选择手动控制光圈、快门或 ISO，保存时同步 ISO 自动／手动状态。"
+    ],
+    "en": [
+      "Add GN Auto Flash with adjustable flash guide number.",
+      "Choose manual aperture, shutter or ISO controls; saving synchronizes automatic/manual ISO."
+    ],
+    "ja": [
+      "GN Auto Flash を追加。フラッシュのガイドナンバーを設定できます。",
+      "絞り・シャッター・ISO の手動操作項目を選択でき、保存時に ISO の自動／手動設定を切り替えます。"
+    ]
+  },
+  "hardwareTestAttestation": "Owner confirmed both 1.21 variants after camera testing before requesting publication."
+}

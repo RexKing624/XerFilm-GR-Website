@@ -1,24 +1,24 @@
 {
   "gr4:standard": {
     "identity": [
-      "1.21-R2",
+      "1.21-GN-R8",
       "1.21",
       "fwdc248b.bin",
-      "ea1a52dd43f75328dac4701f61d16e78e3eeade5023391ba8a1b5e802713598a"
+      "4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba"
     ],
-    "version": "V3.12",
-    "hardwareTested": false,
+    "version": "V3.13",
+    "hardwareTested": true,
     "testRelease": false
   },
   "gr4:enhanced": {
     "identity": [
-      "1.21-R2-H",
+      "1.21-GN-R8-H",
       "1.22",
       "fwdc248b.bin",
-      "51a39920ea8be55e488ed561e74b6244d2d6377cbef8722abbb52961b3d88096"
+      "5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad"
     ],
-    "version": "V3.12",
-    "hardwareTested": false,
+    "version": "V3.13",
+    "hardwareTested": true,
     "testRelease": false
   },
   "gr3:standard": {
