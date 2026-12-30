@@ -8,7 +8,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
 const save=async(p,data)=>writeFile(p,JSON.stringify(data,null,2)+'\n');
 export async function promote(root,request,password,{skipGit=false}={}){
- if(request?.target==='latest-base')return (await import('./promote-base-release.mjs')).promoteBase(root,request,{skipGit});
+ if(request?.target==='latest-base')return (await import('./promote-base-release.mjs')).promoteBase(root,request,{skipGit,password});
  if(!request||Object.keys(request).sort().join(',')!=='confirmed,head,id,model,notes,revision,snapshot,version'||request.confirmed!==true||!uuidPattern.test(request.id)||!Object.hasOwn(releaseModels,request.model)||!validVersion(request.version)||!validNotes(request.notes)||!/^[a-f0-9]{40}$/.test(request.head)||!/^[a-f0-9]{64}$/.test(request.snapshot))throw Error('Invalid publication request');
  // A deployment can fail after its commit. A retry resumes the same verified
  // request instead of trying to promote the withdrawn test pair a second time.
@@ -71,6 +71,8 @@ export async function promote(root,request,password,{skipGit=false}={}){
  return {changed:[...new Set(changed)],receipt};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- const result=await promote(process.cwd(),JSON.parse(process.env.RELEASE_REQUEST||'null'),process.env.FIRMWARE_TEST_PASSWORD);
+ const request=JSON.parse(process.env.RELEASE_REQUEST||'null');
+ const password=request?.target==='latest-base'&&request.model==='gr3x'?process.env.FIRMWARE_TEST_PASSWORD_GR3X_171:process.env.FIRMWARE_TEST_PASSWORD;
+ const result=await promote(process.cwd(),request,password);
  await save('.release-changes.json',result.changed);console.log(`Prepared ${result.receipt.model} ${result.receipt.version}; both BINs exactly match the selected test firmware. Nothing has been pushed yet.`);
 }

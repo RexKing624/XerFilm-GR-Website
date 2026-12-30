@@ -33,7 +33,7 @@ const latestPins = JSON.parse(await readFile(new URL('../src/approved-latest-bas
 if (Object.keys(latestBases).sort().join(',') !== 'gr3,gr3x,gr4') throw new Error('Latest-base releases must cover all three models');
 const testBases = JSON.parse(await readFile(new URL('../src/test-base-releases.json', import.meta.url)));
 const testPins = JSON.parse(await readFile(new URL('../src/approved-test-base-releases.json', import.meta.url)));
-if (!['gr3,gr3x','gr3,gr3x,gr4'].includes(Object.keys(testBases).sort().join(','))) throw new Error('Unexpected test bases');
+if (!testBases||Array.isArray(testBases)||Object.keys(testBases).some(model=>!['gr3','gr3x','gr4'].includes(model))) throw new Error('Unexpected test bases');
 for (const [model, variants, pins] of [...Object.entries(latestBases).map(([m,v])=>[m,v,latestPins]), ...Object.entries(testBases).map(([m,v])=>[m,v,testPins])]) {
   if (Object.keys(variants).sort().join(',') !== 'enhanced,standard') throw new Error('Each latest base requires a standard/enhanced pair');
   for (const [variant, release] of Object.entries(variants)) {

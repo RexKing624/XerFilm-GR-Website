@@ -34,11 +34,14 @@ jobs:
       - run: npm ci
       - run: npm ci --prefix studio
       - run: npm run test:publisher
+        env:
+          FIRMWARE_TEST_PASSWORD_GR3X_171: ${{ secrets.FIRMWARE_TEST_PASSWORD_GR3X_171 }}
       - name: Verify and prepare exact test BINs
         run: node scripts/promote-release.mjs
         env:
           RELEASE_REQUEST: ${{ inputs.request }}
           FIRMWARE_TEST_PASSWORD: ${{ secrets.FIRMWARE_TEST_PASSWORD }}
+          FIRMWARE_TEST_PASSWORD_GR3X_171: ${{ secrets.FIRMWARE_TEST_PASSWORD_GR3X_171 }}
       - run: npm run check:release
       - run: npm run test:downloads
       - run: npm run test:original-restore

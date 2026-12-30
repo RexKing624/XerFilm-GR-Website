@@ -9,7 +9,7 @@ function hasher(env){
  return {write:b=>writer.write(b),async finish(){await writer.close();return hex(await result);},abort:()=>writer.abort().catch(()=>{})};
 }
 export async function verifyBaseFiles(env,head,set){
- if(!/^[a-f0-9]{40}$/.test(head)||set.target!=='latest-base'||set.baseVersion!=='1.21')throw Error('invalid-candidate');
+ if(!/^[a-f0-9]{40}$/.test(head)||set.target!=='latest-base'||!((set.model==='gr4'&&set.baseVersion==='1.21')||(set.model==='gr3x'&&set.baseVersion==='1.71')))throw Error('invalid-candidate');
  const report=[];
  for(const r of set.firmware){
   const full=hasher(env);let total=0;
@@ -26,9 +26,9 @@ export async function verifyBaseFiles(env,head,set){
     }catch(e){await part.abort();throw e;}finally{await reader.cancel().catch(()=>{});}
     total+=size;
    }
-   if(total!==r.size||await full.finish()!==r.sha256)throw Error('firmware-mismatch');
-   report.push({variant:r.downloadVariant,sha256:r.sha256,size:total});
+   if(total!==(r.downloadSize??r.size)||await full.finish()!==(r.transportSha256??r.sha256))throw Error('firmware-mismatch');
+   report.push({variant:r.downloadVariant,sha256:r.sha256,size:r.size,plaintextVerified:!r.encryption,...(r.encryption?{transportSha256:r.transportSha256,transportSize:total,authenticatedBinCheckOnPromotion:true}:{})});
   }catch(e){await full.abort();throw e;}
  }
- return {passed:true,firmware:report,offlineChecks:set.validation.offlineChecks,startupAndMemoryPassed:true,physicalTestConfirmed:false};
+ return {passed:true,firmware:report,offlineChecks:set.validation.offlineChecks,startupAndMemoryPassed:true,physicalTestConfirmed:false,verificationScope:set.firmware[0].encryption?'pinned-encrypted-transport':'complete-bin'};
 }

@@ -96,95 +96,109 @@
   "gr3x": {
     "standard": {
       "version": "V3.12",
-      "internalVersion": "1.71-R1",
+      "internalVersion": "1.71-GN-R8-INFO-R1",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "standard",
       "baseVersion": "1.71",
       "installationVersion": "1.71",
       "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38450136,
-      "sha256": "78aae9d6780a33300540869a742455c8e3ed51f7e2f7f9aa4340cdd67ea470a8",
+      "size": 38637976,
+      "sha256": "884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
-      "releaseDate": "2026-11-24",
-      "parts": [
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-standard-78aae9d6.part1",
-          "size": 16777216,
-          "sha256": "21b11877f8d3df3b6fd04889b673cca69c321d0a1bf2835627e8db0952987a21"
-        },
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-standard-78aae9d6.part2",
-          "size": 16777216,
-          "sha256": "fee5b66d5bb8339c758d9832f8e1615030e2e3b7e183acb0c5799937c6b40ea9"
-        },
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-standard-78aae9d6.part3",
-          "size": 4895720,
-          "sha256": "0b116674914f699aff00d20072334a26f8528eb8207654427b6ce571961674d5"
-        }
-      ],
-      "downloadSize": 38450152,
-      "transportSha256": "aad8a9caa7ee40ad57b7c2e877c4434aada15fddd57a13a1abdd71d47a354a6f",
+      "testAccess": "password",
+      "releaseDate": "2026-12-30",
+      "validationReference": "GR3X-1.71-GN-R8-INFO-R1",
+      "testSummary": {
+        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
+        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
+        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+      },
+      "downloadSize": 38637992,
+      "transportSha256": "b4eeef0da47e5116c813198ae6acdd746696f9be920d2ce32599b86a70fec56a",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "wqDE31BTwL+IULNffeAYxg==",
-        "iv": "m/U7xkd9vuOMGXNF",
+        "salt": "04QJ2pLDO1z6I0MUAdKyDw==",
+        "iv": "413ma9sLUfoQGWon",
         "check": {
-          "iv": "1ptPZvkaPcVSpWpT",
-          "ciphertext": "wson56Es2o3OoEhEnHdr1/tjnrJGbiq1snTN/PvF7AIeHmG8vtI0jhYp/7gIwqKtJrE="
+          "iv": "JBzu9BfpVtcGli6K",
+          "ciphertext": "4FOQMq5P3f6eydirFdBihw6o6whbvKL24mlNKMxAsBmV0+t+JnD/osJYHqsO/9MWaqE="
         }
-      }
+      },
+      "parts": [
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part1",
+          "size": 16777216,
+          "sha256": "70258802945bd517ea32a69ed31bfd07285fd312fb5424f1cd0485dcb5c15416"
+        },
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part2",
+          "size": 16777216,
+          "sha256": "9565cdbde67228d8b9de93ed9f810992817bb60d889491bd056b4172ae94aea1"
+        },
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-standard-884c8199.part3",
+          "size": 5083560,
+          "sha256": "d4105c1f9faa83005aec997167e536fc22a91148124f2c036679a24c6ffa14bb"
+        }
+      ]
     },
     "enhanced": {
       "version": "V3.12",
-      "internalVersion": "1.71-R1-H",
+      "internalVersion": "1.71-GN-R8-INFO-R1-H",
       "statisticsVersion": "V3.12-test",
       "downloadVariant": "enhanced",
       "baseVersion": "1.71",
       "installationVersion": "1.72",
       "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38471584,
-      "sha256": "ef5dc315883b76d0a6c3c4c651436092eba93a8141284297b9e2117011fb1ddf",
+      "size": 38659424,
+      "sha256": "4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06",
       "hardwareTested": false,
       "releaseApproved": true,
       "testRelease": true,
-      "releaseDate": "2026-11-24",
-      "parts": [
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-enhanced-ef5dc315.part1",
-          "size": 16777216,
-          "sha256": "bed5b838a9f5cbaab97cf221bf0f1c15aa9e06c02f7530e2ad273b0648940b68"
-        },
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-enhanced-ef5dc315.part2",
-          "size": 16777216,
-          "sha256": "81531edcf0f52f534d7eaf13e6f78c25343b1e3e1045f8411eb75208f375844f"
-        },
-        {
-          "file": "firmware-gr3x-v3.12-base171-r1-test-enhanced-ef5dc315.part3",
-          "size": 4917168,
-          "sha256": "487d93b38bad532d70baa4b10763cc16cf9698e9f3ac3259b12e1aad9417ca11"
-        }
-      ],
-      "downloadSize": 38471600,
-      "transportSha256": "1b577fe15b151d60b1ceba35d6c6f054f300abc512637ec47a30ec2a9a0844dd",
+      "testAccess": "password",
+      "releaseDate": "2026-12-30",
+      "validationReference": "GR3X-1.71-GN-R8-INFO-R1",
+      "testSummary": {
+        "zh": "GN Auto Flash 可控项、ISO 自动／手动切换及 DISP 隐藏；保留 GF-2，修复回放信息页图标重叠。",
+        "en": "GN Auto Flash controls, automatic/manual ISO switching and DISP hiding. Retains GF-2 and fixes overlapping playback INFO icons.",
+        "ja": "GN Auto の操作項目、ISO 自動／手動切り替え、DISP 非表示に対応。GF-2 を保持し、再生 INFO のアイコン重なりを修正。"
+      },
+      "downloadSize": 38659440,
+      "transportSha256": "845b731c77b278f3b4cdb56949e9f72c92f6f0d37665d425911bc4ba9515de61",
       "encryption": {
         "algorithm": "AES-GCM",
         "kdf": "PBKDF2",
         "iterations": 210000,
-        "salt": "M7PkKChpe2ffWF7LYHESlg==",
-        "iv": "J6xGOo0mg7xe69hI",
+        "salt": "pIIGZCzld0zAsYm1EGRR9w==",
+        "iv": "vXpcDhgoeOCsaNw1",
         "check": {
-          "iv": "8a3b86aSx0KAfnZ0",
-          "ciphertext": "vt1ZsR0DYDcZxA2Jqo9YaNOxFNW/UFDMM3Ke0Ol38pa1+6BMZ7+SGhH+NB0BUGYygu0="
+          "iv": "fMr+95bj7zLjYTpl",
+          "ciphertext": "4HJAv8VMLRKjqG4RZtOdGBskx8hxzTQVM36RCJGUq7QjhKUaY/vS1uAJT5xsv8i69DQ="
         }
-      }
+      },
+      "parts": [
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part1",
+          "size": 16777216,
+          "sha256": "942ef296d1d918a0a40d0c5b2b6dd30ff0786fd05a86acea320f86275a926bcc"
+        },
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part2",
+          "size": 16777216,
+          "sha256": "c1d66ce833d83db200a3ce74d08eff425ed1e4083fe817c30ea3a1de7a2dd6dd"
+        },
+        {
+          "file": "firmware-gr3x-v3.12-base171-gn-r8-info-r1-test-enhanced-4063b23a.part3",
+          "size": 5105008,
+          "sha256": "7babbb1e956d3c6509ee6dae2a4849c2fdc10439c8dd1ddfad0c7f3e4fc866d8"
+        }
+      ]
     }
   }
 }

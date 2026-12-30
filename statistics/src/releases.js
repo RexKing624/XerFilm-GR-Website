@@ -1,6 +1,6 @@
 import {isAdmin,bodyJSON,json} from './core.js';
 import {releaseModels,defaultReleaseNotes,candidateSnapshot,validNotes,validVersion,compareVersions,uuidPattern} from '../../scripts/release-promotion-shared.mjs';
-import {baseCandidate,baseCandidateSnapshot,baseReleaseNotes} from '../../scripts/base-release-shared.mjs';
+import {baseCandidate,baseCandidateSnapshot,notesForBase,baseReleasePolicies} from '../../scripts/base-release-shared.mjs';
 import {verifyBaseFiles} from './base-release-verification.js';
 import preview0 from '../../src/test-releases.json' with {type:'json'};
 import preview1 from '../../src/release.json' with {type:'json'};
@@ -24,15 +24,15 @@ async function catalog(env){
  const sets=await file(env,'test-releases.json',head);
  const models=await Promise.all(Object.entries(releaseModels).map(async([id,p])=>{
   let stable=await Promise.all(p.files.map(n=>file(env,n,head))),test=sets[id];
-  if(id==='gr4'&&!test){
+  if(Object.hasOwn(baseReleasePolicies,id)&&!test){
    const [bases,latest,validation]=await Promise.all(['test-base-releases.json','latest-base-releases.json','firmware-validation.json'].map(n=>file(env,n,head)));
-   stable=['standard','enhanced'].map(v=>latest.gr4[v]);test=baseCandidate(id,bases.gr4,validation);
+   stable=['standard','enhanced'].map(v=>latest[id][v]);test=baseCandidate(id,bases[id],validation);
   }
   const isBase=test?.target==='latest-base';
   const snapshot=test?await(isBase?baseCandidateSnapshot(id,test,stable):candidateSnapshot(id,test,stable)):null;
   const checked=isBase?(await rows(env,'SELECT * FROM release_verifications WHERE model=? AND head=? AND snapshot=? AND expires_at>? ORDER BY created_at DESC LIMIT 1',id,head,snapshot,new Date().toISOString()))[0]:null;
   const verification=checked?{id:checked.id,expiresAt:checked.expires_at,...JSON.parse(checked.report)}:null;
-  return {id,label:p.label+(isBase?' · '+test.baseVersion:''),stable:stable.map(r=>({version:r.version,revision:r.internalVersion,sha256:r.sha256,baseVersion:r.baseVersion})),candidate:test?{revision:test.revision,title:test.firmware[0].version,snapshot,version:test.firmware[0].statisticsVersion.replace(/-test$/,''),target:test.target||'legacy',baseVersion:test.baseVersion||test.firmware[0].baseVersion,requiresVerification:isBase,verification,notes:isBase?baseReleaseNotes:defaultReleaseNotes,offlineChecks:isBase?test.validation.offlineChecks:null,firmware:test.firmware.map(r=>({revision:r.internalVersion,sha256:r.sha256,size:r.size,variant:r.downloadVariant}))}:null};
+  return {id,label:p.label+(isBase?' · '+test.baseVersion:''),stable:stable.map(r=>({version:r.version,revision:r.internalVersion,sha256:r.sha256,baseVersion:r.baseVersion})),candidate:test?{revision:test.revision,title:test.firmware[0].version,snapshot,version:test.firmware[0].statisticsVersion.replace(/-test$/,''),target:test.target||'legacy',baseVersion:test.baseVersion||test.firmware[0].baseVersion,requiresVerification:isBase,verification,notes:isBase?notesForBase(id):defaultReleaseNotes,offlineChecks:isBase?test.validation.offlineChecks:null,firmware:test.firmware.map(r=>({revision:r.internalVersion,sha256:r.sha256,size:r.size,variant:r.downloadVariant}))}:null};
  }));
  return {head,models,notes:defaultReleaseNotes};
 }
@@ -44,7 +44,7 @@ async function reconcile(env,row){
  else{const runs=await github(env,`actions/workflows/${workflow}/runs?event=workflow_dispatch&branch=main&per_page=100`);run=runs.workflow_runs.find(r=>r.display_title===`Release ${row.model} ${row.id}`);}
  let state=row.status;
  if(run){state=run.status==='completed'?(run.conclusion==='success'?'success':'failed'):(run.status==='in_progress'?'in_progress':'queued');
- if(state==='success'){const r=await (env.RELEASE_FETCH||fetch)(`https://filmgr.xergnik.com/release-status/${row.id}.json?t=${Date.now()}`,{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(!r.ok)state='in_progress';else{const receipt=await r.json();if(receipt.id!==row.id||receipt.model!==row.model||receipt.revision!==row.revision||receipt.version!==row.version||(row.verification_id&&(receipt.verificationId!==row.verification_id||receipt.target!=='latest-base'||receipt.baseVersion!=='1.21')))state='in_progress';}}
+ if(state==='success'){const r=await (env.RELEASE_FETCH||fetch)(`https://filmgr.xergnik.com/release-status/${row.id}.json?t=${Date.now()}`,{signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-store'});if(!r.ok)state='in_progress';else{const receipt=await r.json();if(receipt.id!==row.id||receipt.model!==row.model||receipt.revision!==row.revision||receipt.version!==row.version||(row.verification_id&&(receipt.verificationId!==row.verification_id||receipt.target!=='latest-base'||receipt.baseVersion!==baseReleasePolicies[row.model]?.baseVersion)))state='in_progress';}}
  }else if(Date.now()-Date.parse(row.created_at)>10*60000)state='attention';
  const updated=new Date().toISOString();await env.DB.prepare('UPDATE release_jobs SET status=?,run_id=?,updated_at=? WHERE id=? AND status IN (?,?,?,?)').bind(state,run?.id||row.run_id||null,updated,row.id,...active).run();return (await rows(env,'SELECT * FROM release_jobs WHERE id=?',row.id))[0];
 }
@@ -58,12 +58,12 @@ export async function handleReleases(request,env){
  if(url.pathname==='/api/releases'&&request.method==='GET'){const jobs=await rows(env,'SELECT * FROM release_jobs ORDER BY created_at DESC LIMIT 10'),refreshed=await Promise.all(jobs.map(j=>reconcile(env,j)));return json({...await catalog(env),configured:!!env.RELEASE_GITHUB_TOKEN,jobs:refreshed.map(publicJob)});}
  if(url.pathname==='/api/releases/verify'&&request.method==='POST'){
   let b;try{b=await bodyJSON(request,1024);}catch{return json({error:'invalid-body'},400);}
-  if(!b||Object.keys(b).sort().join(',')!=='head,model,snapshot'||b.model!=='gr4'||!/^[a-f0-9]{40}$/.test(b.head)||!/^[a-f0-9]{64}$/.test(b.snapshot))return json({error:'invalid-release'},400);
+  if(!b||Object.keys(b).sort().join(',')!=='head,model,snapshot'||!Object.hasOwn(baseReleasePolicies,b.model)||!/^[a-f0-9]{40}$/.test(b.head)||!/^[a-f0-9]{64}$/.test(b.snapshot))return json({error:'invalid-release'},400);
   const current=await catalog(env),candidate=current.models.find(m=>m.id===b.model)?.candidate;
   if(current.head!==b.head||!candidate?.requiresVerification||candidate.snapshot!==b.snapshot)return json({error:'stale-release'},409);
   if(candidate.verification)return json(candidate.verification);
   const [bases,validation]=await Promise.all(['test-base-releases.json','firmware-validation.json'].map(n=>file(env,n,b.head)));
-  let report;try{report=await verifyBaseFiles(env,b.head,baseCandidate(b.model,bases.gr4,validation));}catch(e){return json({error:['firmware-mismatch','firmware-unavailable','verification-unavailable'].includes(e.message)?e.message:'verification-failed'},422);}
+  let report;try{report=await verifyBaseFiles(env,b.head,baseCandidate(b.model,bases[b.model],validation));}catch(e){return json({error:['firmware-mismatch','firmware-unavailable','verification-unavailable'].includes(e.message)?e.message:'verification-failed'},422);}
   const id=crypto.randomUUID(),created=new Date(),expires=new Date(created.getTime()+24*3600000).toISOString();
   await env.DB.prepare('INSERT INTO release_verifications(id,model,head,snapshot,created_at,expires_at,report) VALUES(?,?,?,?,?,?,?)').bind(id,b.model,b.head,b.snapshot,created.toISOString(),expires,JSON.stringify(report)).run();
   return json({id,expiresAt:expires,...report});

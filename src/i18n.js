@@ -184,7 +184,7 @@ export const copy = {
         "frameDesc": "原机、645、67、XPan、1:1，可在设置或独立 ADJ 入口中选择。取景保留完整 3:2 画面，半透明蒙版与加粗白线标出裁切范围。JPG 按所选比例裁切，RAW 保留完整画面。"
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF · 原厂 1.60 及以下 / 1.70 / 1.71（测试版），下载时选择对应基底",
+        "compatible": "RICOH GR IIIx / HDF · 原厂 1.60 及以下 / 高于 1.60（正式基底 1.70；1.71 测试版）",
         "note": "V3.12：改善胶片色彩表现。 加快高光模拟处理与照片回放。 修复补充胶片在回放 INFO 中的图标显示。",
         "changesTitle": "V3.12 更新",
         "changes": [
@@ -411,7 +411,7 @@ export const copy = {
         "frameDesc": "Original, 645, 67, XPan and 1:1, available in settings or a dedicated ADJ entry. Live view keeps the full 3:2 image, with a translucent mask and thick white crop borders. JPG is cropped; RAW retains the full image."
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF · official 1.60 or earlier / 1.70 / 1.71 (test build); select the matching base when downloading",
+        "compatible": "RICOH GR IIIx / HDF · official 1.60 or earlier / later than 1.60 (stable base 1.70; 1.71 test build)",
         "note": "V3.12：Improve film colour rendering. Speed up highlight simulation processing and photo playback. Fix add-on film icons in playback INFO.",
         "changesTitle": "V3.12 UPDATE",
         "changes": [
@@ -638,7 +638,7 @@ export const copy = {
         "frameDesc": "純正、645、67、XPan、1:1を設定または独立したADJ項目から選択。全体の3:2ライブビューに半透明マスクと太い白線で範囲を表示。JPGのみクロップし、RAWは全画面を保持。"
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF・純正 1.60 以下 / 1.70 / 1.71（テスト版）。ダウンロード時に対応するベースを選択",
+        "compatible": "RICOH GR IIIx / HDF・純正 1.60 以下 / 1.60 より新しい版（正式ベース 1.70、1.71 テスト版）",
         "note": "V3.12：フィルムの色表現を改善。 ハイライト処理と写真の再生を高速化。 追加フィルムの再生 INFO アイコンを修正。",
         "changesTitle": "V3.12 更新内容",
         "changes": [

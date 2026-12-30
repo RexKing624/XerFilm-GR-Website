@@ -8,8 +8,10 @@ const root=new URL('../',import.meta.url),json=async name=>JSON.parse(await read
 const latest=await json('latest-base-releases.json'),pins=await json('approved-latest-base-releases.json');
 const password=process.env.LATEST_TEST_PASSWORD;
 const pending=await json('test-base-releases.json'),gr4Pending=!!pending.gr4;
+const gr3xPending=!!pending.gr3x;
 const gr4Hashes=gr4Pending?['ea1a52dd43f75328dac4701f61d16e78e3eeade5023391ba8a1b5e802713598a','51a39920ea8be55e488ed561e74b6244d2d6377cbef8722abbb52961b3d88096']:['4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba','5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad'];
 const expected={gr4:['1.11','1.21','1.22','fwdc248b.bin',...gr4Hashes],gr3:['2.10','2.20','2.21','fwdc239b.bin','9e2d19b5c980e3a4e3abc812748a3e2950f7fb4775b044dba1a08f2a49746885','59faa70e72cb4ea1720f41110adda1ece6d512ae45a5e4898a2c7c08ec6bc5cf'],gr3x:['1.60','1.70','1.71','fwdc243b.bin','0d072e30f6f7ced8230e76a2c77e1bbf53f9be58d7a2ce8c9dccc64a081a257b','15e09fa9b7896050d054fec721e0ee31b17fe648ad41f1501c944756e8bc9105']};
+if(!gr3xPending)expected.gr3x=['1.60','1.71','1.72','fwdc243b.bin','884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b','4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06'];
 const realFetch=globalThis.fetch;let calls=0;
 globalThis.fetch=async(url,{signal}={})=>{calls++;signal?.throwIfAborted();return new Response(await readFile(new URL(String(url).replace(/^\.\//,'public/'),root)));};
 try{
@@ -37,6 +39,8 @@ try{
  assert.equal(Object.keys(pins).length,6);
  assert.equal(latest.gr4.standard.selectionMinimumVersion,'1.20');
  assert.equal(latest.gr4.enhanced.selectionMinimumVersion,'1.20');
+ assert.equal(latest.gr3x.standard.selectionAboveVersion,'1.60');
+ assert.equal(latest.gr3x.enhanced.selectionAboveVersion,'1.60');
  for(const lang of ['zh','en','ja'])assert.ok(firmwareBaseCopy[lang].currentFrom.includes('{version}'));
  for(const r of Object.values(latest.gr4)){assert.equal(r.testRelease,undefined);assert.equal(r.encryption,undefined);assert.equal(r.statisticsVersion,gr4Pending?'V3.12':'V3.13');}
  console.log('Legacy pairs remain stable. All latest-base pairs are approved password-free releases, including the current GR IV official 1.21 stable pair. All three languages match. Fetch calls:',calls);

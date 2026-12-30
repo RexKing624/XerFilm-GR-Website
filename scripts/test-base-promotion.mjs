@@ -6,7 +6,7 @@ import {join,resolve,dirname} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {promoteBase} from './promote-base-release.mjs';
-import {baseCandidate,baseCandidateSnapshot,baseReleaseNotes} from './base-release-shared.mjs';
+import {baseCandidate,baseCandidateSnapshot,baseReleaseNotes,notesForBase} from './base-release-shared.mjs';
 const source=resolve('.'),read=async(root,name)=>JSON.parse(await readFile(join(root,'src',name))),hash=b=>createHash('sha256').update(b).digest('hex');
 async function fixture(){
  const root=await mkdtemp(join(tmpdir(),'xerfilm-base-publish-'));await cp(join(source,'src'),join(root,'src'),{recursive:true});await mkdir(join(root,'public/downloads'),{recursive:true});
@@ -48,3 +48,25 @@ if(pending) test('consent, independent approval, startup proof, stale snapshot a
 });
 
 if(!pending)test('completed 1.21 publication has no pending pair to publish again',async()=>{const root=await fixture();try{assert.equal((await read(root,'test-base-releases.json')).gr4,undefined);assert.equal((await read(root,'latest-base-releases.json')).gr4.standard.version,'V3.13');}finally{await rm(root,{recursive:true,force:true});}});
+
+const gr3xPending=(await read(source,'test-base-releases.json')).gr3x;
+const gr3xPassword=process.env.GR3X_TEST_PASSWORD||process.env.FIRMWARE_TEST_PASSWORD_GR3X_171;
+if(gr3xPending)test('owner promotion decrypts exact IIIx1.71 pair and replaces only1.70; wrong password makes no changes',{skip:!gr3xPassword},async()=>{
+ const root=await fixture();try{
+  const before=await read(root,'latest-base-releases.json'),tests=await read(root,'test-base-releases.json'),proof=await read(root,'firmware-validation.json'),oldPair=await Promise.all(['gr3x-release.json','gr3x-enhanced-release.json'].map(n=>read(root,n))),set=baseCandidate('gr3x',tests.gr3x,proof);
+  const request={id:randomUUID(),model:'gr3x',target:'latest-base',baseVersion:'1.71',version:'V3.12',head:'a'.repeat(40),snapshot:await baseCandidateSnapshot('gr3x',set,[before.gr3x.standard,before.gr3x.enhanced]),revision:set.revision,notes:notesForBase('gr3x'),confirmed:true,verificationId:randomUUID()};
+  await assert.rejects(promoteBase(root,request,{skipGit:true,password:'incorrect-fixture-password'}),/authentication failed/);assert.deepEqual(await read(root,'latest-base-releases.json'),before);
+  const result=await promoteBase(root,request,{skipGit:true,password:gr3xPassword}),after=await read(root,'latest-base-releases.json');
+  assert.equal(result.receipt.baseVersion,'1.71');assert.equal(result.receipt.withdrawnBaseVersion,'1.70');assert.deepEqual(after.gr4,before.gr4);assert.deepEqual(after.gr3,before.gr3);assert.deepEqual(await Promise.all(['gr3x-release.json','gr3x-enhanced-release.json'].map(n=>read(root,n))),oldPair);
+  assert.equal((await read(root,'test-base-releases.json')).gr3x,undefined);assert.deepEqual((await read(root,'test-base-releases.json')).gr3,tests.gr3);
+  for(const variant of ['standard','enhanced']){
+   const r=after.gr3x[variant];assert.equal(r.baseVersion,'1.71');assert.equal(r.selectionAboveVersion,'1.60');assert.equal(r.encryption,undefined);assert.equal(r.testRelease,undefined);assert.equal(r.testAccess,undefined);assert.equal(r.downloadSize,undefined);assert.equal(r.hardwareTested,true);
+   const bin=Buffer.concat(await Promise.all(r.parts.map(p=>readFile(join(root,'public/downloads',p.file)))));assert.equal(hash(bin),tests.gr3x[variant].sha256);
+   for(const p of before.gr3x[variant].parts)await assert.rejects(readFile(join(root,'public/downloads',p.file)),{code:'ENOENT'});
+  }
+  assert.equal((await promoteBase(root,request,{skipGit:true,password:gr3xPassword})).resumed,true);
+  const copy=(await import('file://'+join(root,'src/i18n.js'))).copy;for(const lang of ['zh','en','ja']){assert.ok(copy[lang].modelReleases.gr3x.compatible.includes('1.60'));assert.ok(copy[lang].modelReleases.gr3x.compatible.includes('1.71'));assert.ok(!copy[lang].modelReleases.gr3x.compatible.includes('1.70'));}
+  assert.match(execFileSync(process.execPath,['scripts/check-release.mjs'],{cwd:root,encoding:'utf8'}),/release assets verified/);
+  assert.match(execFileSync(process.execPath,['scripts/test-download.mjs'],{cwd:root,encoding:'utf8'}),/All three stable pairs/);
+ }finally{await rm(root,{recursive:true,force:true});}
+});

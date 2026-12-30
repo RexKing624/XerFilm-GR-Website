@@ -168,7 +168,8 @@
           "size": 4903484,
           "sha256": "2b8ba1beaadc43d7f445b0937c609fa88c7082304254307265332a99f6226ce4"
         }
-      ]
+      ],
+      "selectionAboveVersion": "1.60"
     },
     "enhanced": {
       "version": "V3.12",
@@ -200,7 +201,8 @@
           "size": 4929180,
           "sha256": "e9a0e0664fbe86100035769ffe163aedde53d15607445dda3356242076ce88de"
         }
-      ]
+      ],
+      "selectionAboveVersion": "1.60"
     }
   }
 }

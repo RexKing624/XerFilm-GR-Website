@@ -20,7 +20,7 @@ const password = ref(''), passwordError = ref(false), decryptionKey = shallowRef
 const allowed = computed(() => props.verified && !!release.value && !release.value.downloadSuspended && (!release.value.testRelease || acceptedTest.value) && (selectedVariant.value === 'standard' || acceptedEnhanced.value));
 let controller, attempt = 0;
 const shortVersion = item => item.installationVersion.split('.').slice(0, 2).join('.');
-const baseLabel = item => (item.legacy ? labels.value.earlier : item.standard.testRelease ? labels.value.testCurrent : item.standard.selectionMinimumVersion ? labels.value.currentFrom : labels.value.current).replace('{version}', item.standard.selectionMinimumVersion || item.baseVersion);
+const baseLabel = item => (item.legacy ? labels.value.earlier : item.standard.testRelease ? labels.value.testCurrent : item.standard.selectionAboveVersion ? labels.value.currentAbove : item.standard.selectionMinimumVersion ? labels.value.currentFrom : labels.value.current).replace('{version}', item.standard.selectionAboveVersion || item.standard.selectionMinimumVersion || item.baseVersion);
 const versionSummary = item => labels.value.identify.replace('{standard}', shortVersion(item.standard)).replace('{enhanced}', shortVersion(item.enhanced));
 const upgradeNote = computed(() => labels.value.upgradeNote.replace('{legacy}', props.families.find(item => item.legacy)?.baseVersion || ''));
 function cancel() { controller?.abort(); controller = undefined; attempt++; busy.value = false; unlocking.value = false; status.value = ''; progress.value = 0; emit('busy', false); }
@@ -79,6 +79,7 @@ onBeforeUnmount(resetDownload);
    </fieldset>
    <div class="firmware-selected-file" :key="`${selectedBase}-${selectedVariant}`">
     <p v-if="release.testRelease" class="firmware-test-note" role="note">{{ release.testAccess === 'open' ? labels.openTestNote : labels.testNote }}</p>
+    <p v-if="release.testRelease && release.testSummary?.[language]" class="release-description">{{ release.testSummary[language] }}</p>
     <p class="release-description">{{ family.legacy ? releaseCopy.note : labels.latestNote.replace('{version}', family.baseVersion).replace('{release}', release.version) }}</p>
     <p class="firmware-base-warning">{{ labels.wrongBase }}</p>
     <aside v-if="!family.legacy" class="firmware-upgrade-notice" role="note" data-testid="base-upgrade-notice">
