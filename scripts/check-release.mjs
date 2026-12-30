@@ -33,14 +33,16 @@ const latestPins = JSON.parse(await readFile(new URL('../src/approved-latest-bas
 if (Object.keys(latestBases).sort().join(',') !== 'gr3,gr3x,gr4') throw new Error('Latest-base releases must cover all three models');
 const testBases = JSON.parse(await readFile(new URL('../src/test-base-releases.json', import.meta.url)));
 const testPins = JSON.parse(await readFile(new URL('../src/approved-test-base-releases.json', import.meta.url)));
-if (Object.keys(testBases).sort().join(',') !== 'gr3,gr3x') throw new Error('New test bases must cover III and IIIx');
+if (!['gr3,gr3x','gr3,gr3x,gr4'].includes(Object.keys(testBases).sort().join(','))) throw new Error('Unexpected test bases');
 for (const [model, variants, pins] of [...Object.entries(latestBases).map(([m,v])=>[m,v,latestPins]), ...Object.entries(testBases).map(([m,v])=>[m,v,testPins])]) {
   if (Object.keys(variants).sort().join(',') !== 'enhanced,standard') throw new Error('Each latest base requires a standard/enhanced pair');
   for (const [variant, release] of Object.entries(variants)) {
     const pin = pins[`${model}:${variant}`];
     const testing = pin?.testRelease === true;
-    if (!pin || !release.releaseApproved || release.hardwareTested !== pin.hardwareTested || release.version !== pin.version || release.downloadVariant !== variant || !!release.testRelease !== testing || pin.testRelease !== testing || !!release.encryption !== testing || JSON.stringify([release.internalVersion, release.installationVersion, release.filename, release.sha256]) !== JSON.stringify(pin.identity)) throw new Error('Latest-base approval mismatch: '+model+'/'+variant);
-    if (testing && (release.encryption.algorithm !== 'AES-GCM' || release.encryption.kdf !== 'PBKDF2' || release.encryption.iterations < 210000 || release.downloadSize !== release.size + 16 || release.transportSha256 !== pin.transportSha256 || release.statisticsVersion !== 'V3.12-test')) throw new Error('Latest-base test protection mismatch: '+model+'/'+variant);
+    const openTest=testing&&model==='gr4'&&release.baseVersion==='1.21'&&release.testAccess==='open'&&pin.testAccess==='open';
+    if (!pin || !release.releaseApproved || release.hardwareTested !== pin.hardwareTested || release.version !== pin.version || release.downloadVariant !== variant || !!release.testRelease !== testing || pin.testRelease !== testing || !!release.encryption !== (testing&&!openTest) || JSON.stringify([release.internalVersion, release.installationVersion, release.filename, release.sha256]) !== JSON.stringify(pin.identity)) throw new Error('Latest-base approval mismatch: '+model+'/'+variant);
+    if (openTest && (release.hardwareTested || release.downloadSize || release.transportSha256 || release.statisticsVersion!=='V3.13-test' || release.version!=='V3.13')) throw new Error('Open test identity mismatch: '+model+'/'+variant);
+    if (testing && !openTest && (release.encryption.algorithm !== 'AES-GCM' || release.encryption.kdf !== 'PBKDF2' || release.encryption.iterations < 210000 || release.downloadSize !== release.size + 16 || release.transportSha256 !== pin.transportSha256 || release.statisticsVersion !== 'V3.12-test')) throw new Error('Latest-base test protection mismatch: '+model+'/'+variant);
     if (!testing && (release.statisticsVersion !== release.version || release.downloadSize || release.transportSha256)) throw new Error('Stable latest-base download must be password-free: '+model+'/'+variant);
     const chunks = [];
     for (const part of release.parts) {
@@ -50,8 +52,8 @@ for (const [model, variants, pins] of [...Object.entries(latestBases).map(([m,v]
     }
     const b = Buffer.concat(chunks);
     if (b.length !== (release.downloadSize ?? release.size) || hash(b) !== (release.transportSha256 ?? release.sha256)) throw new Error('Latest-base complete download hash mismatch: '+model+'/'+variant);
-    if (testing && (hash(b) === release.sha256 || !release.parts.every(p=>p.file.includes('-test-')))) throw new Error('Plaintext test download exposed: '+model+'/'+variant);
-    console.log(`${model} official ${release.baseVersion} ${variant}: ${testing ? 'encrypted test assets and approved BIN identity' : 'exact approved BIN'} verified.`);
+    if (testing && ((!openTest&&hash(b) === release.sha256) || !release.parts.every(p=>p.file.includes('-test-')))) throw new Error('Test download transport mismatch: '+model+'/'+variant);
+    console.log(`${model} official ${release.baseVersion} ${variant}: ${openTest ? 'open test assets and approved BIN identity' : testing ? 'encrypted test assets and approved BIN identity' : 'exact approved BIN'} verified.`);
   }
 }
 const latestFiles = new Set([...Object.values(latestBases),...Object.values(testBases)].flatMap(v=>Object.values(v).flatMap(r=>r.parts.map(p=>p.file))));

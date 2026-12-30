@@ -9,7 +9,17 @@ const expected={gr3:['2.21','2.22','fwdc239b.bin','89f076a4b551814b4e03891c2f6ca
 const hash=b=>createHash('sha256').update(b).digest('hex'),password=process.env.NEW_BASE_TEST_PASSWORD,realFetch=globalThis.fetch;let calls=0;
 globalThis.fetch=async(url,{signal}={})=>{calls++;signal?.throwIfAborted();return new Response(await readFile(new URL(String(url).replace(/^\.\//,'public/'),root)));};
 try{
- assert.deepEqual(Object.keys(sets).sort(),['gr3','gr3x']);assert.equal(Object.keys(pins).length,4);
+ assert.deepEqual(Object.keys(sets).sort(),sets.gr4?['gr3','gr3x','gr4']:['gr3','gr3x']);assert.equal(Object.keys(pins).length,sets.gr4?6:4);
+ if(sets.gr4){
+  const validation=await readJSON('firmware-validation.json');assert.equal(validation['gr4:1.21'].startupAndMemoryPassed,true);
+  for(const [variant,expectedHash] of [['standard','4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba'],['enhanced','5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad']]){
+   const r=sets.gr4[variant],p=pins['gr4:'+variant];assert.equal(r.sha256,expectedHash);assert.equal(r.version,'V3.13');assert.equal(r.baseVersion,'1.21');assert.equal(r.testRelease,true);assert.equal(r.testAccess,'open');assert.equal(r.hardwareTested,false);assert.equal(r.encryption,undefined);assert.equal(r.statisticsVersion,'V3.13-test');assert.equal(p.testAccess,'open');assert.equal(p.identity[3],expectedHash);assert.ok(r.parts.every(part=>part.file.includes('-test-')));
+   const bytes=new Uint8Array(await(await loadFirmware(r)).arrayBuffer());assert.equal(hash(bytes),expectedHash);assert.equal(bytes.length,r.size);
+   const corrupt=structuredClone(r);corrupt.parts[0].sha256='0'.repeat(64);await assert.rejects(loadFirmware(corrupt),/Part checksum mismatch/);
+   const stop=new AbortController();stop.abort();await assert.rejects(loadFirmware(r,{signal:stop.signal}),{name:'AbortError'});
+  }
+  console.log('GR IV 1.21 R8 open test pair: no password, exact BINs, corruption and abort passed');
+ }
  for(const [model,[base,high,filename,standardHash,enhancedHash]]of Object.entries(expected)){
   for(const variant of ['standard','enhanced']){
    const r=sets[model][variant],p=pins[`${model}:${variant}`];assert.equal(r.baseVersion,base);assert.equal(r.installationVersion,variant==='standard'?base:high);assert.equal(r.filename,filename);assert.equal(r.downloadVariant,variant);assert.equal(r.sha256,variant==='standard'?standardHash:enhancedHash);assert.equal(r.hardwareTested,false);assert.equal(r.testRelease,true);assert.equal(r.releaseApproved,true);assert.equal(r.statisticsVersion,'V3.12-test');assert.equal(r.downloadSize,r.size+16);assert.equal(p.testRelease,true);assert.deepEqual(p.identity,[r.internalVersion,r.installationVersion,r.filename,r.sha256]);

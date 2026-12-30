@@ -1,7 +1,7 @@
 export const firmwareBaseCopy = {
   zh: {
     chooseBase: '选择相机的原厂基底',
-    stable: '正式版', test: '测试版', testCurrent: '{version}（测试版）',
+    stable: '正式版', testing: '测试中', openTestNote: 'V3.13 GN Auto 正在进行实机测试，暂未作为正式版发布。测试下载无需密码；1.21 正式版仍为 V3.12。', test: '测试版', testCurrent: '{version}（测试版）',
     suspended: '暂停下载',
     suspensionNote: 'GR IV 原厂 {version} 适配版收到曝光设置及回放异常反馈，普通版与增强版均已暂停下载，等待修复验证。请勿为安装旧基底固件而强行降级。',
     testNote: '此原厂基底目前提供测试版；确认参与测试并验证密码后，才可下载。现有正式版保留。',
@@ -16,7 +16,7 @@ export const firmwareBaseCopy = {
     standardHint: '优先使用，保留此基底的正常版本号。',
     enhancedHint: '仅在普通版无法安装时使用，功能与普通版相同。',
     cannotDowngrade: '无法降级。请确认此基底的普通版确实无法安装，再使用增强版。',
-    latestNote: '已适配原厂 {version}，保留当前 XerFilm GR 全部功能。',
+    latestNote: '适配原厂 {version}，此下载版本为 {release}。',
     enhancedNote: '增强版仅提高安装识别号，并非理光官方发布的新版本。',
     enhancedAck: '此基底的普通版无法安装，我已知晓增强版说明，申请下载。',
     wrongBase: '不同基底的固件不能混用。请勿为了安装旧基底固件而强行降级。',
@@ -29,7 +29,7 @@ export const firmwareBaseCopy = {
   },
   en: {
     chooseBase: 'Choose your camera’s official firmware base',
-    stable: 'Stable', test: 'Test build', testCurrent: '{version} (Test build)',
+    stable: 'Stable', testing: 'Testing', openTestNote: 'V3.13 GN Auto is undergoing camera testing and is not a stable release. No test password is required. Stable builds for base 1.21 remain V3.12.', test: 'Test build', testCurrent: '{version} (Test build)',
     suspended: 'Downloads paused',
     suspensionNote: 'Both GR IV builds based on official {version} are withdrawn after reports of exposure-control and playback problems, pending a verified fix. Do not force a downgrade to an older base.',
     testNote: 'This official base currently has test builds. Confirm participation and verify the password to download. Existing stable builds remain available.',
@@ -44,7 +44,7 @@ export const firmwareBaseCopy = {
     standardHint: 'Try this first. Keeps the normal version number for this base.',
     enhancedHint: 'Only if the standard build cannot be installed. The features are the same.',
     cannotDowngrade: 'Downgrading is not supported. Use enhanced only after confirming that the standard build for this base cannot be installed.',
-    latestNote: 'Adapted to official {version}, with all current XerFilm GR features.',
+    latestNote: 'Adapted to official {version}. This download is {release}.',
     enhancedNote: 'Enhanced raises only the installation version. It is not a new official Ricoh release.',
     enhancedAck: 'The standard build for this base could not be installed. I have read the enhanced-build notes and request the download.',
     wrongBase: 'Builds for different bases are not interchangeable. Do not force a downgrade to install an older-base build.',
@@ -57,7 +57,7 @@ export const firmwareBaseCopy = {
   },
   ja: {
     chooseBase: 'カメラの純正ベースを選択',
-    stable: '正式版', test: 'テスト版', testCurrent: '{version}（テスト版）',
+    stable: '正式版', testing: 'テスト中', openTestNote: 'V3.13 GN Auto は実機テスト中で、正式版ではありません。テスト版のダウンロードにパスワードは不要です。1.21 ベースの正式版は V3.12 のままです。', test: 'テスト版', testCurrent: '{version}（テスト版）',
     suspended: 'ダウンロード停止中',
     suspensionNote: '純正 {version} ベースの GR IV 版で露出設定と再生の不具合報告があり、通常版・拡張版とも修正確認まで配布を停止しています。旧ベース版を導入するための無理なダウングレードはしないでください。',
     testNote: 'この純正ベースは現在テスト版です。テストへの参加確認とパスワード認証後にダウンロードできます。既存の正式版も引き続き利用できます。',
@@ -72,7 +72,7 @@ export const firmwareBaseCopy = {
     standardHint: 'まずこちらを使用してください。ベースの通常のバージョン番号を維持します。',
     enhancedHint: '通常版を導入できない場合に使用します。機能は同じです。',
     cannotDowngrade: 'ダウングレードはできません。このベースの通常版を導入できないことを確認した場合のみ、拡張版を使用してください。',
-    latestNote: '純正 {version} に対応し、現在の XerFilm GR の全機能を維持しています。',
+    latestNote: '純正 {version} に対応。このダウンロードは {release} です。',
     enhancedNote: '拡張版は導入用のバージョン番号のみを上げたもので、リコーの新しい純正バージョンではありません。',
     enhancedAck: 'このベースの通常版を導入できませんでした。拡張版の説明を確認し、ダウンロードを希望します。',
     wrongBase: '異なるベースのファームウェアは混用できません。旧ベース版のために無理なダウングレードをしないでください。',

@@ -64,7 +64,7 @@ onBeforeUnmount(resetDownload);
    <div class="firmware-base-options" :class="{'has-test':families.length > 2}" :style="{'--firmware-base-columns':families.length}">
     <label v-for="item in families" :key="item.id" class="firmware-choice-card" :class="{selected:selectedBase === item.id,suspended:item.standard.downloadSuspended}" :data-testid="`base-${item.id}`">
      <input v-model="selectedBase" type="radio" name="firmware-base" :value="item.id" :disabled="baseBusy || item.standard.downloadSuspended"><span class="firmware-radio" aria-hidden="true"></span>
-     <span class="firmware-choice-content"><small>{{ labels.baseVersion }} · <span class="firmware-release-channel" :class="{'is-test':item.standard.testRelease}" :data-testid="`channel-${item.id}`">{{ item.standard.downloadSuspended ? labels.suspended : item.standard.testRelease ? labels.test : labels.stable }}</span></small><strong :aria-label="baseLabel(item)"><template v-if="item.standard.testRelease">{{ item.baseVersion }}<span class="firmware-test-base-label">{{ language === 'en' ? ` (${labels.test})` : `（${labels.test}）` }}</span></template><template v-else>{{ baseLabel(item) }}</template></strong><span>{{ versionSummary(item) }}</span></span>
+     <span class="firmware-choice-content"><small>{{ item.standard.version }} · <span class="firmware-release-channel" :class="{'is-test':item.standard.testRelease}" :data-testid="`channel-${item.id}`">{{ item.standard.downloadSuspended ? labels.suspended : item.standard.testAccess === 'open' ? labels.testing : item.standard.testRelease ? labels.test : labels.stable }}</span></small><strong :aria-label="baseLabel(item)"><template v-if="item.standard.testRelease">{{ item.baseVersion }}<span class="firmware-test-base-label">{{ language === 'en' ? ` (${labels.test})` : `（${labels.test}）` }}</span></template><template v-else>{{ baseLabel(item) }}</template></strong><span>{{ versionSummary(item) }}</span></span>
     </label>
    </div><p class="firmware-version-help">{{ labels.versionHelp }}</p>
   </fieldset>
@@ -78,8 +78,8 @@ onBeforeUnmount(resetDownload);
     </div>
    </fieldset>
    <div class="firmware-selected-file" :key="`${selectedBase}-${selectedVariant}`">
-    <p v-if="release.testRelease" class="firmware-test-note" role="note">{{ labels.testNote }}</p>
-    <p class="release-description">{{ family.legacy ? releaseCopy.note : labels.latestNote.replace('{version}', family.baseVersion) }}</p>
+    <p v-if="release.testRelease" class="firmware-test-note" role="note">{{ release.testAccess === 'open' ? labels.openTestNote : labels.testNote }}</p>
+    <p class="release-description">{{ family.legacy ? releaseCopy.note : labels.latestNote.replace('{version}', family.baseVersion).replace('{release}', release.version) }}</p>
     <p class="firmware-base-warning">{{ labels.wrongBase }}</p>
     <aside v-if="!family.legacy" class="firmware-upgrade-notice" role="note" data-testid="base-upgrade-notice">
      <strong>{{ labels.upgradeTitle }}</strong>

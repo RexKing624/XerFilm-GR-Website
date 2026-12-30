@@ -1,0 +1,24 @@
+{
+  "gr4:1.21": {
+    "baseVersion": "1.21",
+    "version": "V3.13",
+    "revision": "1.21-GN-R8",
+    "offlineChecks": 6738,
+    "startupAndMemoryPassed": true,
+    "independentBinDecodePassed": true,
+    "firmware": [
+      {
+        "variant": "standard",
+        "sha256": "4f1636cdc726a52543ba0b7d01fe58dddb6254280f34c8f35165f3da48a870ba",
+        "size": 46558564,
+        "rtosSha256": "306e04bf14295cbc79657d102dba4ffaac039888a8329ed4639a8cc6deb5ad56"
+      },
+      {
+        "variant": "enhanced",
+        "sha256": "5eea15c4ae05513557ecbe31d4d978ba21487e4c287f38d0f6d84e7e65579dad",
+        "size": 46627700,
+        "rtosSha256": "382afb5e4ff438dbd088f7a63d601bf8d69ce48b80c4ae2ebe1a5535108e52fe"
+      }
+    ]
+  }
+}
