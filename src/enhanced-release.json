@@ -1,33 +1,33 @@
 {
-  "version": "V3.12",
-  "internalVersion": "v62-H",
-  "statisticsVersion": "V3.12",
+  "version": "V3.13",
+  "internalVersion": "v62-GN-R8-H",
+  "statisticsVersion": "V3.13",
   "downloadVariant": "enhanced",
   "baseVersion": "1.11",
   "installationVersion": "1.12.10.7",
   "camera": "RICOH GR IV / HDF",
   "filename": "fwdc248b.bin",
-  "size": 46323400,
-  "sha256": "4012ef44ffd0b6eb278a3bac45c3c25871f51c0c67ac847cfffec55b22eee9a5",
-  "hardwareTested": true,
-  "releaseDate": "2026-10-28",
+  "size": 46421712,
+  "sha256": "b7a4480bda4ccee2c938306bed25ced8fb1eb3a087019266d37d08c61c577ae9",
+  "hardwareTested": false,
+  "releaseDate": "2026-12-30",
   "parts": [
     {
-      "file": "firmware-gr4-v3.12-v62-h-f2afef84.part1",
+      "file": "firmware-gr4-v3.13-base111-enhanced-gn-r8-b7a4480b.part1",
       "size": 16777216,
-      "sha256": "57a88322926788067589e34d4719cab7a2cbf2d2f9e2619aa3f034dc239fa2ef"
+      "sha256": "cff9da40f625c0c19d069df27313b159c402cb41259afc875a537259428a6c35"
     },
     {
-      "file": "firmware-gr4-v3.12-v62-h-f2afef84.part2",
+      "file": "firmware-gr4-v3.13-base111-enhanced-gn-r8-b7a4480b.part2",
       "size": 16777216,
-      "sha256": "b288bad8f19cb55ceee8fb68c752e90cffa58e911e455e60e3b74a22f40b7392"
+      "sha256": "279873378afb754b201b8a1e14975908d3fb895836cc420d276be91b640e269e"
     },
     {
-      "file": "firmware-gr4-v3.12-v62-h-f2afef84.part3",
-      "size": 12768968,
-      "sha256": "09e4363259ce381bdd20ce11548361e8e1d3d7c667a9a5c60f1c8b0c0921affe"
+      "file": "firmware-gr4-v3.13-base111-enhanced-gn-r8-b7a4480b.part3",
+      "size": 12867280,
+      "sha256": "c612055992a49996d1ede195b02e09e2c084191019fe3eaabf17a1903b600e83"
     }
   ],
   "releaseApproved": true,
-  "publicationRequest": "f2afef84-46d8-4879-bca7-9d99da8c2a7a"
+  "validationReference": "GN-Auto-Flash-R8-111-enhanced"
 }

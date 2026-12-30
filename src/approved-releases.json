@@ -11,13 +11,13 @@
   },
   "enhanced-release.json": {
     "identity": [
-      "v62-H",
+      "v62-GN-R8-H",
       "1.12.10.7",
       "fwdc248b.bin",
-      "4012ef44ffd0b6eb278a3bac45c3c25871f51c0c67ac847cfffec55b22eee9a5"
+      "b7a4480bda4ccee2c938306bed25ced8fb1eb3a087019266d37d08c61c577ae9"
     ],
-    "version": "V3.12",
-    "hardwareTested": true
+    "version": "V3.13",
+    "hardwareTested": false
   },
   "gr3-release.json": {
     "identity": [
