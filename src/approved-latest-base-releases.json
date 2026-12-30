@@ -45,24 +45,24 @@
   },
   "gr3x:standard": {
     "identity": [
-      "1.70-R1",
-      "1.70",
+      "1.71-GN-R8-MENU-R2",
+      "1.71",
       "fwdc243b.bin",
-      "0d072e30f6f7ced8230e76a2c77e1bbf53f9be58d7a2ce8c9dccc64a081a257b"
+      "f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610"
     ],
-    "version": "V3.12",
-    "hardwareTested": true,
+    "version": "V3.13",
+    "hardwareTested": false,
     "testRelease": false
   },
   "gr3x:enhanced": {
     "identity": [
-      "1.70-R1-H",
-      "1.71",
+      "1.71-GN-R8-MENU-R2-H",
+      "1.72",
       "fwdc243b.bin",
-      "15e09fa9b7896050d054fec721e0ee31b17fe648ad41f1501c944756e8bc9105"
+      "a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2"
     ],
-    "version": "V3.12",
-    "hardwareTested": true,
+    "version": "V3.13",
+    "hardwareTested": false,
     "testRelease": false
   }
 }

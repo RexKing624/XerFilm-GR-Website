@@ -91,3 +91,7 @@ public-summary/.wrangler/
 
 # Stable BIN chunks materialized by the authenticated release workflow.
 !public/downloads/firmware-gr*-v*-*.part*
+
+# Password-gated V3.13 legacy-base GN Auto and menu repair tests.
+!public/downloads/test-gr3-v3.13-base210-*.part*
+!public/downloads/test-gr3x-v3.13-base160-*.part*

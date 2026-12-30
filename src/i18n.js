@@ -184,13 +184,14 @@ export const copy = {
         "frameDesc": "原机、645、67、XPan、1:1，可在设置或独立 ADJ 入口中选择。取景保留完整 3:2 画面，半透明蒙版与加粗白线标出裁切范围。JPG 按所选比例裁切，RAW 保留完整画面。"
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF · 原厂 1.60 及以下 / 高于 1.60（正式基底 1.70；1.71 测试版）",
+        "compatible": "RICOH GR IIIx / HDF · 原厂 1.60 及以下 / 高于 1.60（当前适配基底 1.71）",
         "note": "V3.12：改善胶片色彩表现。 加快高光模拟处理与照片回放。 修复补充胶片在回放 INFO 中的图标显示。",
-        "changesTitle": "V3.12 更新",
+        "changesTitle": "V3.13 更新",
         "changes": [
-          "改善胶片色彩表现。",
-          "加快高光模拟处理与照片回放。",
-          "修复补充胶片在回放 INFO 中的图标显示。"
+          "新增 GN Auto Flash，支持可控项与保存时的 ISO 自动／手动切换。",
+          "GN 图标与数值随 DISP 顶部信息一同隐藏，保留原有 GF-2 模式。",
+          "修复回放详细信息页中 Std 与胶片图标重叠，普通照片恢复原生显示。",
+          "修复退出 XerFilm GR 后，程序线、闪光灯等原生菜单中文字与图标重叠的问题。"
         ],
         "rollback": "回退到旧版或原厂前：先关闭胶片模拟，把影像控制选回 Std，并重启确认已保存。旧固件不识别新增的电影编号。",
         "frameDesc": "原机、645、67、XPan、1:1，可在设置或独立 ADJ 入口中选择。取景保留完整 3:2 画面，半透明蒙版与加粗白线标出裁切范围。JPG 按所选比例裁切，RAW 保留完整画面。"
@@ -208,7 +209,7 @@ export const copy = {
     "originalOfficialConfirm": "确认完成，前往理光官网下载",
     "openedOfficial": "已打开理光官网下载入口",
     "officialUpdateTitle": "新旧原厂基底均已适配，请按版本选择。",
-    "officialUpdateNotice": "GR IV 支持原厂 1.11 及以下，或 1.20 及以上（当前适配基底 1.21）；GR III 支持 2.10 及以下、2.20 或 2.21（测试版），GR IIIx 支持 1.60 及以下、1.70 或 1.71（测试版）。完成确认后，请在下载抽屉选择对应基底；不同基底的固件不能混用，未适配的更新版本请勿强行刷入。",
+    "officialUpdateNotice": "GR IV 支持原厂 1.11 及以下，或 1.20 及以上（当前适配基底 1.21）；GR III 支持 2.10 及以下、2.20 或 2.21（测试版），GR IIIx 支持 1.60 及以下，或高于 1.60（当前适配基底 1.71）。完成确认后，请在下载抽屉选择对应基底；不同基底的固件不能混用，未适配的更新版本请勿强行刷入。",
     "originalDownload": "下载原版 .bin",
     "originalRestoreTitle": "刷回原版前，必须先重设相机。",
     "originalRestoreRisk": "高风险提醒：未完成相机重设便刷回原版固件，极易导致死机或无法开机。请勿跳过以下步骤。",
@@ -411,13 +412,14 @@ export const copy = {
         "frameDesc": "Original, 645, 67, XPan and 1:1, available in settings or a dedicated ADJ entry. Live view keeps the full 3:2 image, with a translucent mask and thick white crop borders. JPG is cropped; RAW retains the full image."
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF · official 1.60 or earlier / later than 1.60 (stable base 1.70; 1.71 test build)",
+        "compatible": "RICOH GR IIIx / HDF · official 1.60 or earlier / later than 1.60 (current adapted base: 1.71)",
         "note": "V3.12：Improve film colour rendering. Speed up highlight simulation processing and photo playback. Fix add-on film icons in playback INFO.",
-        "changesTitle": "V3.12 UPDATE",
+        "changesTitle": "V3.13 UPDATE",
         "changes": [
-          "Improve film colour rendering.",
-          "Speed up highlight simulation processing and photo playback.",
-          "Fix add-on film icons in playback INFO."
+          "Add GN Auto Flash with selectable manual controls and automatic/manual ISO switching on save.",
+          "Hide the GN indicator with DISP top information and retain the original GF-2 mode.",
+          "Fix overlapping Standard and film icons in playback INFO; native photographs retain their original display.",
+          "Restore cached native menu row layouts after leaving XerFilm GR, fixing overlapping text and icons."
         ],
         "rollback": "Before restoring an older or official firmware: switch film simulation off, select Std in Image Control, then restart and confirm it was saved. Older firmware does not recognize the new Cinema IDs.",
         "frameDesc": "Original, 645, 67, XPan and 1:1, available in settings or a dedicated ADJ entry. Live view keeps the full 3:2 image, with a translucent mask and thick white crop borders. JPG is cropped; RAW retains the full image."
@@ -435,7 +437,7 @@ export const copy = {
     "originalOfficialConfirm": "Steps completed — open Ricoh download",
     "openedOfficial": "Ricoh download opened",
     "officialUpdateTitle": "Both official firmware bases are supported. Choose the matching one.",
-    "officialUpdateNotice": "GR IV supports official 1.11 or earlier, or 1.20 or later (current adapted base: 1.21); GR III supports 2.10 or earlier, 2.20, or 2.21 (test build); GR IIIx supports 1.60 or earlier, 1.70, or 1.71 (test build). After completing the acknowledgements, select the matching base in the download drawer. Builds for different bases are not interchangeable. Do not force installation on a later unsupported version.",
+    "officialUpdateNotice": "GR IV supports official 1.11 or earlier, or 1.20 or later (current adapted base: 1.21); GR III supports 2.10 or earlier, 2.20, or 2.21 (test build); GR IIIx supports 1.60 or earlier, or later than 1.60 (current adapted base: 1.71). After completing the acknowledgements, select the matching base in the download drawer. Builds for different bases are not interchangeable. Do not force installation on a later unsupported version.",
     "originalDownload": "Download original .bin",
     "originalRestoreTitle": "Reset your camera before restoring stock firmware.",
     "originalRestoreRisk": "HIGH RISK: Restoring stock firmware without resetting the camera can cause freezing or prevent it from turning on. Do not skip these steps.",
@@ -638,13 +640,14 @@ export const copy = {
         "frameDesc": "純正、645、67、XPan、1:1を設定または独立したADJ項目から選択。全体の3:2ライブビューに半透明マスクと太い白線で範囲を表示。JPGのみクロップし、RAWは全画面を保持。"
       },
       "gr3x": {
-        "compatible": "RICOH GR IIIx / HDF・純正 1.60 以下 / 1.60 より新しい版（正式ベース 1.70、1.71 テスト版）",
+        "compatible": "RICOH GR IIIx / HDF・純正 1.60 以下 / 1.60 より新しい版（現在の対応ベース：1.71）",
         "note": "V3.12：フィルムの色表現を改善。 ハイライト処理と写真の再生を高速化。 追加フィルムの再生 INFO アイコンを修正。",
-        "changesTitle": "V3.12 更新内容",
+        "changesTitle": "V3.13 更新内容",
         "changes": [
-          "フィルムの色表現を改善。",
-          "ハイライト処理と写真の再生を高速化。",
-          "追加フィルムの再生 INFO アイコンを修正。"
+          "GN Auto Flash を追加。手動操作項目の選択と保存時の ISO 自動／手動切り替えに対応。",
+          "GN 表示は DISP の上部情報と一緒に非表示となり、従来の GF-2 モードも保持。",
+          "再生 INFO の Std とフィルムアイコンの重なりを修正。通常の写真は純正表示に戻ります。",
+          "XerFilm GR 終了後に純正メニューの行配置を復元し、文字とアイコンの重なりを修正。"
         ],
         "rollback": "旧版・純正へ戻す前に：フィルムを無効にし、イメージコントロールを Std に戻して再起動し、保存を確認してください。旧ファームウェアは追加した Cinema の番号を認識しません。",
         "frameDesc": "純正、645、67、XPan、1:1を設定または独立したADJ項目から選択。全体の3:2ライブビューに半透明マスクと太い白線で範囲を表示。JPGのみクロップし、RAWは全画面を保持。"
@@ -662,7 +665,7 @@ export const copy = {
     "originalOfficialConfirm": "手順完了・リコー公式ダウンロードへ",
     "openedOfficial": "リコー公式ダウンロードを開きました",
     "officialUpdateTitle": "新旧の純正ベースに対応しています。バージョンに合わせて選択してください。",
-    "officialUpdateNotice": "GR IV は純正 1.11 以下、または 1.20 以上（現在の対応ベース：1.21）、GR III は 2.10 以下、2.20 または 2.21（テスト版）、GR IIIx は 1.60 以下、1.70 または 1.71（テスト版）に対応しています。確認後、ダウンロード画面で対応するベースを選択してください。異なるベースのファームウェアは混用できません。未対応の新しいバージョンには無理に導入しないでください。",
+    "officialUpdateNotice": "GR IV は純正 1.11 以下、または 1.20 以上（現在の対応ベース：1.21）、GR III は 2.10 以下、2.20 または 2.21（テスト版）、GR IIIx は 1.60 以下、または 1.60 より新しい版（現在の対応ベース：1.71）に対応しています。確認後、ダウンロード画面で対応するベースを選択してください。異なるベースのファームウェアは混用できません。未対応の新しいバージョンには無理に導入しないでください。",
     "originalDownload": "純正 .bin をダウンロード",
     "originalRestoreTitle": "純正に戻す前に、必ずカメラをリセット。",
     "originalRestoreRisk": "重大なリスク：リセットせずに純正ファームウェアへ戻すと、フリーズや起動不能を招くおそれがあります。以下の手順を省略しないでください。",

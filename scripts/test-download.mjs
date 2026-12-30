@@ -22,7 +22,7 @@ try{
    const cancelled=new AbortController();cancelled.abort();await assert.rejects(loadFirmware(r,{signal:cancelled.signal}),{name:'AbortError'});
   }
   for(const lang of ['zh','en','ja']){
-   const c=copy[lang],info=c.modelReleases[model];assert.ok(info.compatible&&info.note&&info.changes.length&&info.changesTitle.startsWith(variants[0].version));
+   const c=copy[lang],info=c.modelReleases[model];const releaseVersions=[variants[0].version,(await json('latest-base-releases.json'))[model].standard.version];assert.ok(info.compatible&&info.note&&info.changes.length&&releaseVersions.some(v=>info.changesTitle.startsWith(v)));
    assert.ok(info.frameDesc.includes('1:1')&&!info.frameDesc.includes('4433'));
    const enhanced=model==='gr4'?c:c.enhancedModels[model];assert.ok(enhanced.enhancedTestNote.includes(variants[1].version));
    assert.equal(c.checks.length,4);assert.ok(c.originalRestoreTitle&&c.officialUpdateNotice&&c.resetWarning);assert.equal(c.originalFirmwareURL,undefined);

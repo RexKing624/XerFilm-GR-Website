@@ -35,6 +35,7 @@ jobs:
       - run: npm ci --prefix studio
       - run: npm run test:publisher
         env:
+          FIRMWARE_TEST_PASSWORD: ${{ secrets.FIRMWARE_TEST_PASSWORD }}
           FIRMWARE_TEST_PASSWORD_GR3X_171: ${{ secrets.FIRMWARE_TEST_PASSWORD_GR3X_171 }}
           FIRMWARE_TEST_PASSWORD_GR3_221: ${{ secrets.FIRMWARE_TEST_PASSWORD_GR3_221 }}
       - name: Verify and prepare exact test BINs
@@ -46,6 +47,8 @@ jobs:
           FIRMWARE_TEST_PASSWORD_GR3_221: ${{ secrets.FIRMWARE_TEST_PASSWORD_GR3_221 }}
       - run: npm run check:release
       - run: npm run test:downloads
+        env:
+          TEST_DOWNLOAD_PASSWORD: ${{ secrets.FIRMWARE_TEST_PASSWORD }}
       - run: npm run test:original-restore
       - run: npm run test:statistics
       - run: npm run test:summary

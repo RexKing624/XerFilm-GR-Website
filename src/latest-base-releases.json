@@ -141,69 +141,73 @@
   },
   "gr3x": {
     "standard": {
-      "version": "V3.12",
-      "internalVersion": "1.70-R1",
-      "statisticsVersion": "V3.12",
+      "version": "V3.13",
+      "internalVersion": "1.71-GN-R8-MENU-R2",
+      "statisticsVersion": "V3.13",
       "downloadVariant": "standard",
-      "baseVersion": "1.70",
-      "installationVersion": "1.70",
-      "camera": "RICOH GR IIIx / HDF",
+      "baseVersion": "1.71",
+      "installationVersion": "1.71",
+      "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38457916,
-      "sha256": "0d072e30f6f7ced8230e76a2c77e1bbf53f9be58d7a2ce8c9dccc64a081a257b",
-      "hardwareTested": true,
+      "size": 38662552,
+      "sha256": "f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610",
+      "hardwareTested": false,
       "releaseApproved": true,
-      "releaseDate": "2026-11-02",
+      "releaseDate": "2026-12-31",
+      "validationReference": "GR3X-1.71-GN-R8-MENU-R2",
       "parts": [
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-standard-0d072e30.part1",
+          "file": "firmware-gr3x-v3.13-base171-standard-f3f16c29-feb16b89.part1",
           "size": 16777216,
-          "sha256": "89d6fab49ba5f558dd26c84d52c345289a95ac8ea438fb2d3aa728dd924771e9"
+          "sha256": "d8c1850ca2722a943bc6fc422d4b5ab761d87169aa44ec344d2e1ee3b595f61c"
         },
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-standard-0d072e30.part2",
+          "file": "firmware-gr3x-v3.13-base171-standard-f3f16c29-feb16b89.part2",
           "size": 16777216,
-          "sha256": "32e3c75b10cbf2c0556c05c364a6da7ba4aedd1eee675de7b8fabb1ab0549415"
+          "sha256": "4ad9972e16a5f93539ac78eb14b567183bd86054c6c3bb1cae275324422793ca"
         },
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-standard-0d072e30.part3",
-          "size": 4903484,
-          "sha256": "2b8ba1beaadc43d7f445b0937c609fa88c7082304254307265332a99f6226ce4"
+          "file": "firmware-gr3x-v3.13-base171-standard-f3f16c29-feb16b89.part3",
+          "size": 5108120,
+          "sha256": "90817991901a3b794bddd2dbfaec902b1fc29d5fb06ab2f519aa3e83e6cfd939"
         }
       ],
+      "publicationRequest": "feb16b89-d912-4a52-b194-bcaf9e1b4508",
       "selectionAboveVersion": "1.60"
     },
     "enhanced": {
-      "version": "V3.12",
-      "internalVersion": "1.70-R1-H",
-      "statisticsVersion": "V3.12",
+      "version": "V3.13",
+      "internalVersion": "1.71-GN-R8-MENU-R2-H",
+      "statisticsVersion": "V3.13",
       "downloadVariant": "enhanced",
-      "baseVersion": "1.70",
-      "installationVersion": "1.71",
-      "camera": "RICOH GR IIIx / HDF",
+      "baseVersion": "1.71",
+      "installationVersion": "1.72",
+      "camera": "GR IIIx / HDF",
       "filename": "fwdc243b.bin",
-      "size": 38483612,
-      "sha256": "15e09fa9b7896050d054fec721e0ee31b17fe648ad41f1501c944756e8bc9105",
-      "hardwareTested": true,
+      "size": 38684000,
+      "sha256": "a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2",
+      "hardwareTested": false,
       "releaseApproved": true,
-      "releaseDate": "2026-11-02",
+      "releaseDate": "2026-12-31",
+      "validationReference": "GR3X-1.71-GN-R8-MENU-R2",
       "parts": [
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-enhanced-15e09fa9.part1",
+          "file": "firmware-gr3x-v3.13-base171-enhanced-a799eef3-feb16b89.part1",
           "size": 16777216,
-          "sha256": "b6c0d1ab98e44c6ca3c458732ab6e2d717cf01af67e5ddbf9ec70c8be40e12a8"
+          "sha256": "553d6d80e117089da49ca4d6a174055c465b5def4bb41e5fb044669be93f892c"
         },
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-enhanced-15e09fa9.part2",
+          "file": "firmware-gr3x-v3.13-base171-enhanced-a799eef3-feb16b89.part2",
           "size": 16777216,
-          "sha256": "3c94577d1e95e9a07becf81bfc746c611a07889a595805f4476388c1bca49d65"
+          "sha256": "f87b9fa981afa7474686c5cfbbc1535fb56a3cf9200649c82aed6eb4fbfdd13e"
         },
         {
-          "file": "firmware-gr3x-v3.12-base170-r1-enhanced-15e09fa9.part3",
-          "size": 4929180,
-          "sha256": "e9a0e0664fbe86100035769ffe163aedde53d15607445dda3356242076ce88de"
+          "file": "firmware-gr3x-v3.13-base171-enhanced-a799eef3-feb16b89.part3",
+          "size": 5129568,
+          "sha256": "4433a5394f2dc38a2e3b0379f77bd461435e14361c0aac7cc418c82ec5aaf17a"
         }
       ],
+      "publicationRequest": "feb16b89-d912-4a52-b194-bcaf9e1b4508",
       "selectionAboveVersion": "1.60"
     }
   }

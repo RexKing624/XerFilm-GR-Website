@@ -8,16 +8,16 @@ const root = new URL('../', import.meta.url);
 const sets = JSON.parse(await readFile(new URL('src/test-releases.json', root)));
 const pins = {
   "gr3": [
-    "R41",
+    "2.10-GN-R8-MENU-R2",
     "fwdc239b.bin",
-    "4a6005e8aad5253badd8c5ecbca3aa0bfbb63aa73c0da10e80fddc499ba4c371",
-    "7f1a5e6b744a4e5d4039a1c6687795cbf4d8f2366541c581ba0e2ce38b0d5b7e"
+    "fa443559c8610a58f057011c77361a4592e5e6428a679373d10f8dbe81dd2d5b",
+    "bd5777537f521dc9779e2c9e4eb38b206dab409f2f152dfee692d943b2f121c7"
   ],
   "gr3x": [
-    "R40",
+    "1.60-GN-R8-MENU-R2",
     "fwdc243b.bin",
-    "66bd85b1fe3935da9f3d5f368a5706f255a019d23e8146090f58d7b17f4c6c5f",
-    "a0019889a7e03b5338ba8dc394950545b5422d0f1f97af90e821eaa6ebc9b752"
+    "ce43caaf748c8e4db05d05fcfe2108e0c25de080f294407e2f8e05ca0af28c5d",
+    "507252678f2c8fa3c981b1eda835af82f7b437a37d2c3f307a8a43b48c267bbc"
   ],
   "gr4": [
     "v62",
@@ -28,7 +28,7 @@ const pins = {
 };
 assert.ok(Object.keys(sets).every(model => Object.hasOwn(pins, model)), 'Only known models may have test firmware');
 const sha = data => createHash('sha256').update(data).digest('hex');
-const password = process.env.TEST_DOWNLOAD_PASSWORD;
+const password = process.env.TEST_DOWNLOAD_PASSWORD || process.env.FIRMWARE_TEST_PASSWORD;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, { signal } = {}) => {
   signal?.throwIfAborted();
@@ -43,15 +43,18 @@ try {
     await assert.rejects(unlockFirmware(first, 'incorrect-test-password'));
     await assert.rejects(unlockFirmware(first, '3333'));
     await assert.rejects(unlockFirmware(first, '2222'));
+    await assert.rejects(unlockFirmware(first, '2468'), 'Legacy tests must not retain the newer-base password');
     if (password) key = await unlockFirmware(first, password);
     for (const [index, release] of set.firmware.entries()) {
       assert.equal(release.internalVersion, pins[model][0] + (index ? '-H' : ''));
       assert.equal(release.filename, pins[model][1]);
       assert.equal(release.sha256, pins[model][2 + index]);
       assert.equal(release.testRelease, true);
-      assert.equal(release.version, '高光提速与 INFO 修复测试版');
+      assert.equal(release.version, 'V3.13');
+      assert.equal(release.baseVersion, model === 'gr3' ? '2.10' : '1.60');
+      assert.ok(set.copy.zh.title.includes('GN Auto Flash'));
       assert.equal(release.hardwareTested, false);
-      assert.equal(release.statisticsVersion, 'V3.11-test');
+      assert.equal(release.statisticsVersion, 'V3.13-test');
       assert.equal(release.downloadVariant, index ? 'enhanced' : 'standard');
     }
     for (const asset of set.firmware) {
@@ -104,5 +107,5 @@ try {
   assert.ok(ui.includes('watch(selectedVariant, cancel)') && ui.includes('const asset = selectedAsset.value;'));
   const remaining = await (await import('node:fs/promises')).readdir(new URL('public/downloads/', root));
   assert.ok(!remaining.some(name => /^test-gr3x-v311-r38-|supplement/.test(name)), 'Retired test firmware and sample kits are not deployed');
-  console.log(`GR III R41 / IIIx R40 / IV v62 highlight and INFO test downloads: ciphertext integrity and locked behavior verified${password ? '; correct-password roundtrip, cancellation and corruption verified' : ''}.`);
+  console.log(`GR III2.10 / IIIx1.60 V3.13 GN/menu test downloads: ciphertext integrity and locked behavior verified${password ? '; correct-password roundtrip, cancellation and corruption verified' : ''}.`);
 } finally { globalThis.fetch = realFetch; }

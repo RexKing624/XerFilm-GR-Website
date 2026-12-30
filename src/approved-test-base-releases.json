@@ -24,31 +24,5 @@
     "testRelease": true,
     "testAccess": "password",
     "transportSha256": "64f7e74cc93fbaac295f516c4a15b96f13275dff7179fe80e1bb7285b406b372"
-  },
-  "gr3x:standard": {
-    "identity": [
-      "1.71-GN-R8-MENU-R2",
-      "1.71",
-      "fwdc243b.bin",
-      "f3f16c2916c34fe6dc76594d5aff8aa45a1848d7f8354b6837f487a966e05610"
-    ],
-    "version": "V3.12",
-    "hardwareTested": false,
-    "testRelease": true,
-    "testAccess": "password",
-    "transportSha256": "1787f8601e78787a1e2711d2af65c5852f041da8e2dbbac6d51cb8149844cb15"
-  },
-  "gr3x:enhanced": {
-    "identity": [
-      "1.71-GN-R8-MENU-R2-H",
-      "1.72",
-      "fwdc243b.bin",
-      "a799eef34bdd2d264514b70218fd40d85a8d03382f48237b092b5f7f9fb78dd2"
-    ],
-    "version": "V3.12",
-    "hardwareTested": false,
-    "testRelease": true,
-    "testAccess": "password",
-    "transportSha256": "55b11fb26867806f1103f9d1f964484f1c23c7f4ee651d869a67b26199af32b6"
   }
 }

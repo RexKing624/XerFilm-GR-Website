@@ -26,7 +26,7 @@ try{
   for(const variant of ['standard','enhanced']){
    const r=sets[model][variant],p=pins[`${model}:${variant}`];assert.equal(r.baseVersion,base);assert.equal(r.installationVersion,variant==='standard'?base:high);assert.equal(r.filename,filename);assert.equal(r.downloadVariant,variant);assert.equal(r.sha256,variant==='standard'?standardHash:enhancedHash);assert.equal(r.hardwareTested,false);assert.equal(r.testRelease,true);assert.equal(r.releaseApproved,true);assert.equal(r.statisticsVersion,'V3.12-test');assert.equal(r.downloadSize,r.size+16);assert.equal(p.testRelease,true);assert.deepEqual(p.identity,[r.internalVersion,r.installationVersion,r.filename,r.sha256]);
    await assert.rejects(loadFirmware(r),/Password required/);
-   for(const wrong of ['incorrect-test-password','1111','4455'])await assert.rejects(unlockFirmware(r,wrong));
+   for(const wrong of ['incorrect-test-password','1111','4455','1357'])await assert.rejects(unlockFirmware(r,wrong));
    const bytes=Buffer.concat(await Promise.all(r.parts.map(part=>readFile(new URL('public/downloads/'+part.file,root)))));assert.equal(hash(bytes),r.transportSha256);assert.notEqual(hash(bytes),r.sha256);assert.equal(p.transportSha256,r.transportSha256);assert.ok(r.parts.every(p=>p.file.includes('-test-')));
    if(password){
     const decryptionKey=await unlockFirmware(r,password),b=new Uint8Array(await(await loadFirmware(r,{decryptionKey})).arrayBuffer());assert.equal(hash(b),r.sha256);assert.equal(b.length,r.size);

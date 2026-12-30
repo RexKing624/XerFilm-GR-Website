@@ -1,1 +1,248 @@
-{}
+{
+  "gr3": {
+    "id": "gr3",
+    "camera": "RICOH GR III / HDF",
+    "revision": "2.10-GN-R8-MENU-R2",
+    "firmware": [
+      {
+        "version": "V3.13",
+        "internalVersion": "2.10-GN-R8-MENU-R2",
+        "statisticsVersion": "V3.13-test",
+        "downloadVariant": "standard",
+        "baseVersion": "2.10",
+        "installationVersion": "2.10",
+        "camera": "RICOH GR III / HDF",
+        "filename": "fwdc239b.bin",
+        "size": 38539308,
+        "sha256": "fa443559c8610a58f057011c77361a4592e5e6428a679373d10f8dbe81dd2d5b",
+        "hardwareTested": false,
+        "releaseApproved": true,
+        "testRelease": true,
+        "testAccess": "password",
+        "releaseDate": "2026-12-31",
+        "validationReference": "GR3-2.10-GN-R8-MENU-R2",
+        "encryption": {
+          "algorithm": "AES-GCM",
+          "kdf": "PBKDF2",
+          "iterations": 210000,
+          "salt": "CvdyEGANzSVcE7adflSeHQ==",
+          "iv": "RORcVMHlH5DmzeG9",
+          "check": {
+            "iv": "9U7O3Bvloo9tsoLE",
+            "ciphertext": "eKWwJlj21F/vSvesz1kmTmMHRBneLtAEBRy7tVLUp1NU5SkRrtWzClrdIZDW99FCJBQSxdrA0w=="
+          }
+        },
+        "downloadSize": 38539324,
+        "transportSha256": "0c65647475af19b66c47970b2a10ed4f5634903f9f2c4e12dff55a8d287119e5",
+        "parts": [
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-standard-fa443559.part1",
+            "size": 16777216,
+            "sha256": "11fa872d750785ba4cb299e0a98e4c495e1d5fb6589ab64894dd2beb87479cef"
+          },
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-standard-fa443559.part2",
+            "size": 16777216,
+            "sha256": "d35487af8e8c103d2c8355e71fc678a9abafa7c6bc29a78c2c9d947363ae3c17"
+          },
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-standard-fa443559.part3",
+            "size": 4984892,
+            "sha256": "69f9597606195c1fec15f40f157b871a1b1871743e8c05641c266d3018041405"
+          }
+        ]
+      },
+      {
+        "version": "V3.13",
+        "internalVersion": "2.10-GN-R8-MENU-R2-H",
+        "statisticsVersion": "V3.13-test",
+        "downloadVariant": "enhanced",
+        "baseVersion": "2.10",
+        "installationVersion": "2.11",
+        "camera": "RICOH GR III / HDF",
+        "filename": "fwdc239b.bin",
+        "size": 38576504,
+        "sha256": "bd5777537f521dc9779e2c9e4eb38b206dab409f2f152dfee692d943b2f121c7",
+        "hardwareTested": false,
+        "releaseApproved": true,
+        "testRelease": true,
+        "testAccess": "password",
+        "releaseDate": "2026-12-31",
+        "validationReference": "GR3-2.10-GN-R8-MENU-R2",
+        "encryption": {
+          "algorithm": "AES-GCM",
+          "kdf": "PBKDF2",
+          "iterations": 210000,
+          "salt": "CvdyEGANzSVcE7adflSeHQ==",
+          "iv": "mLaWs6R7eySNPOy6",
+          "check": {
+            "iv": "l/hBg5/bZMG7kveo",
+            "ciphertext": "bxi6XAfnwdzdfcLJ37f6dslXlIMGLjLBGirjK7HI9C0pulwiaCDB0PDgLbdEMnrkWL9bBa/4OQ=="
+          }
+        },
+        "downloadSize": 38576520,
+        "transportSha256": "483c2897af6b0a60688e8724d47cee117f825b975e58e8e8f48ea4190acd5c9e",
+        "parts": [
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-enhanced-bd577753.part1",
+            "size": 16777216,
+            "sha256": "31f3976a690068568b65e767b98b5e8e3d07561c4a8972c95a41ce8cbabba078"
+          },
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-enhanced-bd577753.part2",
+            "size": 16777216,
+            "sha256": "e7c3e92f866d4d77a73743990f97f6c143b9020022350030ca9c50898a51b993"
+          },
+          {
+            "file": "test-gr3-v3.13-base210-gn-r8-menu-r2-enhanced-bd577753.part3",
+            "size": 5022088,
+            "sha256": "dbea51cb27efebf469562020aa8b5690c52b8d7a8cc83c565e2f4c7e343e7c11"
+          }
+        ]
+      }
+    ],
+    "copy": {
+      "zh": {
+        "title": "GN Auto Flash 与菜单修复测试版",
+        "note": "新增 GN Auto Flash 可控项、保存时自动／手动 ISO 切换及 DISP 隐藏，保留 GF-2；修复退出 XerFilm GR 后原生菜单叠字与回放图标重叠。请核对原厂基底后选择普通版或增强版。",
+        "standardDownload": "下载 V3.13 测试版 · {revision} · 普通版 .bin",
+        "enhancedDownload": "下载 V3.13 测试版 · {revision} · 增强版 .bin"
+      },
+      "en": {
+        "title": "GN Auto Flash and menu repair test build",
+        "note": "Adds GN Auto controls, automatic/manual ISO switching on save and DISP hiding; retains GF-2. Fixes native menu text overlap after leaving XerFilm GR and playback icon overlap. Check the official base before choosing a variant.",
+        "standardDownload": "Download V3.13 test · {revision} · Standard .bin",
+        "enhancedDownload": "Download V3.13 test · {revision} · Enhanced .bin"
+      },
+      "ja": {
+        "title": "GN Auto Flash・メニュー修正テスト版",
+        "note": "GN Auto 操作項目・保存時の ISO 自動／手動切り替え・DISP 非表示に対応し、GF-2 を保持。XerFilm GR 終了後の純正メニューと再生アイコンの重なりを修正。純正ベースを確認して通常版・拡張版を選択してください。",
+        "standardDownload": "V3.13 テスト版 · {revision} · 通常版 .bin",
+        "enhancedDownload": "V3.13 テスト版 · {revision} · 拡張版 .bin"
+      }
+    }
+  },
+  "gr3x": {
+    "id": "gr3x",
+    "camera": "RICOH GR IIIx / HDF",
+    "revision": "1.60-GN-R8-MENU-R2",
+    "firmware": [
+      {
+        "version": "V3.13",
+        "internalVersion": "1.60-GN-R8-MENU-R2",
+        "statisticsVersion": "V3.13-test",
+        "downloadVariant": "standard",
+        "baseVersion": "1.60",
+        "installationVersion": "1.60",
+        "camera": "RICOH GR IIIx / HDF",
+        "filename": "fwdc243b.bin",
+        "size": 38539316,
+        "sha256": "ce43caaf748c8e4db05d05fcfe2108e0c25de080f294407e2f8e05ca0af28c5d",
+        "hardwareTested": false,
+        "releaseApproved": true,
+        "testRelease": true,
+        "testAccess": "password",
+        "releaseDate": "2026-12-31",
+        "validationReference": "GR3X-1.60-GN-R8-MENU-R2",
+        "encryption": {
+          "algorithm": "AES-GCM",
+          "kdf": "PBKDF2",
+          "iterations": 210000,
+          "salt": "430uThJaQUcMBh81MWSwIQ==",
+          "iv": "PXtAh9VHRfJqQ27D",
+          "check": {
+            "iv": "rojFh7clSo2tvUbc",
+            "ciphertext": "wgf64hroxeQkg26DJWAUmSd9EpyhnVyt4GewcLv0ifDf+WEYcdYLvB5tZ9bP92jjoZA9FJ+SQYI="
+          }
+        },
+        "downloadSize": 38539332,
+        "transportSha256": "031d61c60c99a23d8e52b71688f8ab8eee8bbb66010d2322f44519b8f5672e49",
+        "parts": [
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-standard-ce43caaf.part1",
+            "size": 16777216,
+            "sha256": "f223effaf175331b7850296490b654e6c8824fca5b4d0d6f7e4f421b84113743"
+          },
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-standard-ce43caaf.part2",
+            "size": 16777216,
+            "sha256": "c488d7496734e70de42544f31b17846fa217d219063169109805db3c2926d7c9"
+          },
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-standard-ce43caaf.part3",
+            "size": 4984900,
+            "sha256": "f520f1b58115ca935bf710e4e55b10d46fba42bafed767b45b8d7dc0cbf81612"
+          }
+        ]
+      },
+      {
+        "version": "V3.13",
+        "internalVersion": "1.60-GN-R8-MENU-R2-H",
+        "statisticsVersion": "V3.13-test",
+        "downloadVariant": "enhanced",
+        "baseVersion": "1.60",
+        "installationVersion": "1.61",
+        "camera": "RICOH GR IIIx / HDF",
+        "filename": "fwdc243b.bin",
+        "size": 38576504,
+        "sha256": "507252678f2c8fa3c981b1eda835af82f7b437a37d2c3f307a8a43b48c267bbc",
+        "hardwareTested": false,
+        "releaseApproved": true,
+        "testRelease": true,
+        "testAccess": "password",
+        "releaseDate": "2026-12-31",
+        "validationReference": "GR3X-1.60-GN-R8-MENU-R2",
+        "encryption": {
+          "algorithm": "AES-GCM",
+          "kdf": "PBKDF2",
+          "iterations": 210000,
+          "salt": "430uThJaQUcMBh81MWSwIQ==",
+          "iv": "4s7vAd4sBRh6Zs1e",
+          "check": {
+            "iv": "liOt/hbChxaprR4p",
+            "ciphertext": "4mPCOJ2dUnV2rAlyJnpTGFyBtNG4nNB9qV2CyOqNcZ7EzWxtorVYCCmrhZ9XBscGd20LewDWuwQ="
+          }
+        },
+        "downloadSize": 38576520,
+        "transportSha256": "cd4844666620d24e8af820b1efd2585c7b4ada1415bdd012f049ea97eb5a1a1b",
+        "parts": [
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-enhanced-50725267.part1",
+            "size": 16777216,
+            "sha256": "21b381c2dcc12738e3255139f26b5f0b563eb42716c3b5e80bfa15dbc6c3fdf6"
+          },
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-enhanced-50725267.part2",
+            "size": 16777216,
+            "sha256": "73eaac9a113306cf7458e4489a38146aa3e494ab346d25cc4bcc8f2d494d3a76"
+          },
+          {
+            "file": "test-gr3x-v3.13-base160-gn-r8-menu-r2-enhanced-50725267.part3",
+            "size": 5022088,
+            "sha256": "4a65e44d15b41da09e0ca411749fa42026f228a8c027d8f48067b5d137f9a42f"
+          }
+        ]
+      }
+    ],
+    "copy": {
+      "zh": {
+        "title": "GN Auto Flash 与菜单修复测试版",
+        "note": "新增 GN Auto Flash 可控项、保存时自动／手动 ISO 切换及 DISP 隐藏，保留 GF-2；修复退出 XerFilm GR 后原生菜单叠字与回放图标重叠。请核对原厂基底后选择普通版或增强版。",
+        "standardDownload": "下载 V3.13 测试版 · {revision} · 普通版 .bin",
+        "enhancedDownload": "下载 V3.13 测试版 · {revision} · 增强版 .bin"
+      },
+      "en": {
+        "title": "GN Auto Flash and menu repair test build",
+        "note": "Adds GN Auto controls, automatic/manual ISO switching on save and DISP hiding; retains GF-2. Fixes native menu text overlap after leaving XerFilm GR and playback icon overlap. Check the official base before choosing a variant.",
+        "standardDownload": "Download V3.13 test · {revision} · Standard .bin",
+        "enhancedDownload": "Download V3.13 test · {revision} · Enhanced .bin"
+      },
+      "ja": {
+        "title": "GN Auto Flash・メニュー修正テスト版",
+        "note": "GN Auto 操作項目・保存時の ISO 自動／手動切り替え・DISP 非表示に対応し、GF-2 を保持。XerFilm GR 終了後の純正メニューと再生アイコンの重なりを修正。純正ベースを確認して通常版・拡張版を選択してください。",
+        "standardDownload": "V3.13 テスト版 · {revision} · 通常版 .bin",
+        "enhancedDownload": "V3.13 テスト版 · {revision} · 拡張版 .bin"
+      }
+    }
+  }
+}
