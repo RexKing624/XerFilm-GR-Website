@@ -69,5 +69,5 @@ test('expired, missing and stale verification never authorize publication',async
 });
 test('verification and approval stay authenticated and restricted to the official origin',async()=>{
  const s=setup(),p=await s.plan(),body={model:p.model,head:p.head,snapshot:p.snapshot};
- assert.equal((await s.call('/verify',body,{Authorization:''})).status,401);assert.equal((await s.call('/verify',body,{Origin:'https://invalid.example'})).status,403);assert.equal((await s.call('/verify',{...body,model:'gr3'})).status,400);assert.equal((await s.call('/verify',{...body,extra:'injected'})).status,400);assert.equal(s.state.parts,0);
+ assert.equal((await s.call('/verify',body,{Authorization:''})).status,401);assert.equal((await s.call('/verify',body,{Origin:'https://invalid.example'})).status,403);assert.equal((await s.call('/verify',{...body,model:'gr3'})).status,409);assert.equal((await s.call('/verify',{...body,model:'other-model'})).status,400);assert.equal((await s.call('/verify',{...body,extra:'injected'})).status,400);assert.equal(s.state.parts,0);
 });

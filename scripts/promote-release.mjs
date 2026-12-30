@@ -72,7 +72,7 @@ export async function promote(root,request,password,{skipGit=false}={}){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const request=JSON.parse(process.env.RELEASE_REQUEST||'null');
- const password=request?.target==='latest-base'&&request.model==='gr3x'?process.env.FIRMWARE_TEST_PASSWORD_GR3X_171:process.env.FIRMWARE_TEST_PASSWORD;
+ const password=request?.target==='latest-base'&&request.model==='gr3'?process.env.FIRMWARE_TEST_PASSWORD_GR3_221:request?.target==='latest-base'&&request.model==='gr3x'?process.env.FIRMWARE_TEST_PASSWORD_GR3X_171:process.env.FIRMWARE_TEST_PASSWORD;
  const result=await promote(process.cwd(),request,password);
  await save('.release-changes.json',result.changed);console.log(`Prepared ${result.receipt.model} ${result.receipt.version}; both BINs exactly match the selected test firmware. Nothing has been pushed yet.`);
 }

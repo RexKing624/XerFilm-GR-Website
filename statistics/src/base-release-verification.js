@@ -9,7 +9,7 @@ function hasher(env){
  return {write:b=>writer.write(b),async finish(){await writer.close();return hex(await result);},abort:()=>writer.abort().catch(()=>{})};
 }
 export async function verifyBaseFiles(env,head,set){
- if(!/^[a-f0-9]{40}$/.test(head)||set.target!=='latest-base'||!((set.model==='gr4'&&set.baseVersion==='1.21')||(set.model==='gr3x'&&set.baseVersion==='1.71')))throw Error('invalid-candidate');
+ if(!/^[a-f0-9]{40}$/.test(head)||set.target!=='latest-base'||!((set.model==='gr4'&&set.baseVersion==='1.21')||(set.model==='gr3'&&set.baseVersion==='2.21')||(set.model==='gr3x'&&set.baseVersion==='1.71')))throw Error('invalid-candidate');
  const report=[];
  for(const r of set.firmware){
   const full=hasher(env);let total=0;

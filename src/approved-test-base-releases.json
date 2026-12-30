@@ -1,27 +1,29 @@
 {
   "gr3:standard": {
-    "version": "V3.12",
-    "hardwareTested": false,
-    "testRelease": true,
     "identity": [
-      "2.21-R1",
+      "2.21-GN-R8-INFO-R1",
       "2.21",
       "fwdc239b.bin",
-      "89f076a4b551814b4e03891c2f6ca6fd8bf84969ac1d931da42f30da8fd56284"
+      "c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4"
     ],
-    "transportSha256": "4bcfb40a9a6d9943d63cf398aaef808231cfdb7b790a2c7404c4ef2d49ae3a88"
-  },
-  "gr3:enhanced": {
     "version": "V3.12",
     "hardwareTested": false,
     "testRelease": true,
+    "testAccess": "password",
+    "transportSha256": "564fb634c679788e830ae75c3fa7739059beb5fb3acff87b1b77bc60306a448d"
+  },
+  "gr3:enhanced": {
     "identity": [
-      "2.21-R1-H",
+      "2.21-GN-R8-INFO-R1-H",
       "2.22",
       "fwdc239b.bin",
-      "8a2caf2ecd1ad3eecd252952bdd0df7ad361e6db99823bb3187d0b14113ad627"
+      "fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb"
     ],
-    "transportSha256": "7e7e93d454a1b3bb2866c642b93a00528606c218845a94f89f645482e190a09e"
+    "version": "V3.12",
+    "hardwareTested": false,
+    "testRelease": true,
+    "testAccess": "password",
+    "transportSha256": "2dbc8f620c1cfd059c7c05950b684f74b3be668c8016b7827ad810cfa8c4d545"
   },
   "gr3x:standard": {
     "identity": [

@@ -46,5 +46,31 @@
         "downloadSize": 38659440
       }
     ]
+  },
+  "gr3:2.21": {
+    "baseVersion": "2.21",
+    "version": "V3.12",
+    "revision": "2.21-GN-R8-INFO-R1",
+    "offlineChecks": 115122,
+    "startupAndMemoryPassed": true,
+    "independentBinDecodePassed": true,
+    "firmware": [
+      {
+        "variant": "standard",
+        "sha256": "c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4",
+        "size": 38637968,
+        "rtosSha256": "214ed4c0a4e48c8b557a2f6ed0cac5fd05eeda991dbca41bb5dc5d8e452ed857",
+        "transportSha256": "564fb634c679788e830ae75c3fa7739059beb5fb3acff87b1b77bc60306a448d",
+        "downloadSize": 38637984
+      },
+      {
+        "variant": "enhanced",
+        "sha256": "fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb",
+        "size": 38659424,
+        "rtosSha256": "2b0f0765c4e8365e24001049a545607fdec52d5ea46e88061b033db39187e495",
+        "transportSha256": "2dbc8f620c1cfd059c7c05950b684f74b3be668c8016b7827ad810cfa8c4d545",
+        "downloadSize": 38659440
+      }
+    ]
   }
 }

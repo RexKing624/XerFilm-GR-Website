@@ -5,7 +5,7 @@ import {loadFirmware,unlockFirmware} from '../src/download.js';
 import {copy} from '../src/i18n.js';
 const root=new URL('../',import.meta.url),readJSON=async n=>JSON.parse(await readFile(new URL('src/'+n,root)));
 const sets=await readJSON('test-base-releases.json'),pins=await readJSON('approved-test-base-releases.json');
-const expected={gr3:['2.21','2.22','fwdc239b.bin','89f076a4b551814b4e03891c2f6ca6fd8bf84969ac1d931da42f30da8fd56284','8a2caf2ecd1ad3eecd252952bdd0df7ad361e6db99823bb3187d0b14113ad627'],gr3x:['1.71','1.72','fwdc243b.bin','884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b','4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06']};
+const expected={gr3:['2.21','2.22','fwdc239b.bin','c84a763211d340de9231dc24bd2edc8d2a77f3a21e8f15b69db5df5d062c9ba4','fce000e3ea80e03f92308fd0e6bdab1879fbd3ce5410c8622f083416cae77feb'],gr3x:['1.71','1.72','fwdc243b.bin','884c8199f61fdc700869be456f2880e0a1531ffd82853221c25785286fbc644b','4063b23a3d98ed1b3f88274807c8713cc95718dca3ebb01842ccb4bc9a8d7c06']};
 const hash=b=>createHash('sha256').update(b).digest('hex'),realFetch=globalThis.fetch;let calls=0;
 globalThis.fetch=async(url,{signal}={})=>{calls++;signal?.throwIfAborted();return new Response(await readFile(new URL(String(url).replace(/^\.\//,'public/'),root)));};
 try{
@@ -21,8 +21,8 @@ try{
   console.log('GR IV 1.21 R8 open test pair: no password, exact BINs, corruption and abort passed');
  }
  for(const [model,[base,high,filename,standardHash,enhancedHash]]of Object.entries(expected)){
-  if(!sets[model]){assert.equal(model,'gr3x');const stable=(await readJSON('latest-base-releases.json')).gr3x;assert.equal(stable.standard.sha256,standardHash);assert.equal(stable.enhanced.sha256,enhancedHash);continue;}
-  const password=model==='gr3x'?(process.env.GR3X_TEST_PASSWORD||process.env.FIRMWARE_TEST_PASSWORD_GR3X_171):process.env.NEW_BASE_TEST_PASSWORD;
+  if(!sets[model]){assert.ok(['gr3','gr3x'].includes(model));const stable=(await readJSON('latest-base-releases.json'))[model];assert.equal(stable.standard.sha256,standardHash);assert.equal(stable.enhanced.sha256,enhancedHash);continue;}
+  const password=model==='gr3x'?(process.env.GR3X_TEST_PASSWORD||process.env.FIRMWARE_TEST_PASSWORD_GR3X_171):(process.env.GR3_TEST_PASSWORD||process.env.FIRMWARE_TEST_PASSWORD_GR3_221);
   for(const variant of ['standard','enhanced']){
    const r=sets[model][variant],p=pins[`${model}:${variant}`];assert.equal(r.baseVersion,base);assert.equal(r.installationVersion,variant==='standard'?base:high);assert.equal(r.filename,filename);assert.equal(r.downloadVariant,variant);assert.equal(r.sha256,variant==='standard'?standardHash:enhancedHash);assert.equal(r.hardwareTested,false);assert.equal(r.testRelease,true);assert.equal(r.releaseApproved,true);assert.equal(r.statisticsVersion,'V3.12-test');assert.equal(r.downloadSize,r.size+16);assert.equal(p.testRelease,true);assert.deepEqual(p.identity,[r.internalVersion,r.installationVersion,r.filename,r.sha256]);
    await assert.rejects(loadFirmware(r),/Password required/);

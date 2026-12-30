@@ -70,3 +70,25 @@ if(gr3xPending)test('owner promotion decrypts exact IIIx1.71 pair and replaces o
   assert.match(execFileSync(process.execPath,['scripts/test-download.mjs'],{cwd:root,encoding:'utf8'}),/All three stable pairs/);
  }finally{await rm(root,{recursive:true,force:true});}
 });
+
+const gr3Pending=(await read(source,'test-base-releases.json')).gr3;
+const gr3Password=process.env.GR3_TEST_PASSWORD||process.env.FIRMWARE_TEST_PASSWORD_GR3_221;
+if(gr3Pending)test('owner promotion decrypts exact III2.21 pair and replaces only2.20; wrong password makes no changes',{skip:!gr3Password},async()=>{
+ const root=await fixture();try{
+  const before=await read(root,'latest-base-releases.json'),tests=await read(root,'test-base-releases.json'),proof=await read(root,'firmware-validation.json'),oldPair=await Promise.all(['gr3-release.json','gr3-enhanced-release.json'].map(n=>read(root,n))),set=baseCandidate('gr3',tests.gr3,proof);
+  const request={id:randomUUID(),model:'gr3',target:'latest-base',baseVersion:'2.21',version:'V3.12',head:'a'.repeat(40),snapshot:await baseCandidateSnapshot('gr3',set,[before.gr3.standard,before.gr3.enhanced]),revision:set.revision,notes:notesForBase('gr3'),confirmed:true,verificationId:randomUUID()};
+  await assert.rejects(promoteBase(root,request,{skipGit:true,password:'incorrect-fixture-password'}),/authentication failed/);assert.deepEqual(await read(root,'latest-base-releases.json'),before);
+  const result=await promoteBase(root,request,{skipGit:true,password:gr3Password}),after=await read(root,'latest-base-releases.json');
+  assert.equal(result.receipt.baseVersion,'2.21');assert.equal(result.receipt.withdrawnBaseVersion,'2.20');assert.deepEqual(after.gr4,before.gr4);assert.deepEqual(after.gr3x,before.gr3x);assert.deepEqual(await Promise.all(['gr3-release.json','gr3-enhanced-release.json'].map(n=>read(root,n))),oldPair);
+  assert.equal((await read(root,'test-base-releases.json')).gr3,undefined);assert.deepEqual((await read(root,'test-base-releases.json')).gr3x,tests.gr3x);
+  for(const variant of ['standard','enhanced']){
+   const r=after.gr3[variant];assert.equal(r.baseVersion,'2.21');assert.equal(r.selectionAboveVersion,'2.10');assert.equal(r.encryption,undefined);assert.equal(r.testRelease,undefined);assert.equal(r.testAccess,undefined);assert.equal(r.downloadSize,undefined);assert.equal(r.hardwareTested,true);
+   const bin=Buffer.concat(await Promise.all(r.parts.map(p=>readFile(join(root,'public/downloads',p.file)))));assert.equal(hash(bin),tests.gr3[variant].sha256);
+   for(const p of before.gr3[variant].parts)await assert.rejects(readFile(join(root,'public/downloads',p.file)),{code:'ENOENT'});
+  }
+  assert.equal((await promoteBase(root,request,{skipGit:true,password:gr3Password})).resumed,true);
+  const copy=(await import('file://'+join(root,'src/i18n.js'))).copy;for(const lang of ['zh','en','ja']){assert.ok(copy[lang].modelReleases.gr3.compatible.includes('2.10'));assert.ok(copy[lang].modelReleases.gr3.compatible.includes('2.21'));assert.ok(!copy[lang].modelReleases.gr3.compatible.includes('2.20'));assert.ok(copy[lang].officialUpdateNotice.includes('current adapted base: 2.21')||copy[lang].officialUpdateNotice.includes('当前适配基底 2.21')||copy[lang].officialUpdateNotice.includes('現在の対応ベース：2.21'));assert.ok(!/GR III (?:supports|支持|は)[^;；]*2\.20/.test(copy[lang].officialUpdateNotice));}
+  assert.match(execFileSync(process.execPath,['scripts/check-release.mjs'],{cwd:root,encoding:'utf8'}),/release assets verified/);
+  assert.match(execFileSync(process.execPath,['scripts/test-download.mjs'],{cwd:root,encoding:'utf8'}),/All three stable pairs/);
+ }finally{await rm(root,{recursive:true,force:true});}
+});

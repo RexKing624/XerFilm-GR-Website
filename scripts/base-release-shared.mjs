@@ -13,9 +13,10 @@ export const gr3xBaseReleaseNotes={
 };
 export const baseReleasePolicies={
  gr4:{baseVersion:'1.21',filename:'fwdc248b.bin',installations:['1.21','1.22'],stableBases:['1.21'],access:'open',selection:{selectionMinimumVersion:'1.20'}},
+ gr3:{baseVersion:'2.21',filename:'fwdc239b.bin',installations:['2.21','2.22'],stableBases:['2.20','2.21'],access:'password',selection:{selectionAboveVersion:'2.10'}},
  gr3x:{baseVersion:'1.71',filename:'fwdc243b.bin',installations:['1.71','1.72'],stableBases:['1.70','1.71'],access:'password',selection:{selectionAboveVersion:'1.60'}},
 };
-export const notesForBase=model=>model==='gr3x'?gr3xBaseReleaseNotes:baseReleaseNotes;
+export const notesForBase=model=>['gr3','gr3x'].includes(model)?gr3xBaseReleaseNotes:baseReleaseNotes;
 const sha=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const b64=(v,size)=>{try{return typeof v==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(v)&&atob(v).length===size;}catch{return false;}};
 
@@ -68,5 +69,13 @@ export function applyBaseReleaseCopy(copy,version,notes,model='gr4'){
   copy.zh.officialUpdateNotice=copy.zh.officialUpdateNotice.replace(/GR IIIx 支持[\s\S]*?(?=。)/,'GR IIIx 支持 1.60 及以下，或高于 1.60（当前适配基底 1.71）');
   copy.en.officialUpdateNotice=copy.en.officialUpdateNotice.replace(/GR IIIx supports[\s\S]*?(?=\. After completing)/,'GR IIIx supports 1.60 or earlier, or later than 1.60 (current adapted base: 1.71)');
   copy.ja.officialUpdateNotice=copy.ja.officialUpdateNotice.replace(/GR IIIx は[\s\S]*?(?=に対応しています。)/,'GR IIIx は 1.60 以下、または 1.60 より新しい版（現在の対応ベース：1.71）');
+ }
+ if(model==='gr3'){
+  copy.zh.modelReleases.gr3.compatible='RICOH GR III / HDF · 原厂 2.10 及以下 / 高于 2.10（当前适配基底 2.21）';
+  copy.en.modelReleases.gr3.compatible='RICOH GR III / HDF · official 2.10 or earlier / later than 2.10 (current adapted base: 2.21)';
+  copy.ja.modelReleases.gr3.compatible='RICOH GR III / HDF・純正 2.10 以下 / 2.10 より新しい版（現在の対応ベース：2.21）';
+  copy.zh.officialUpdateNotice=copy.zh.officialUpdateNotice.replace(/GR III 支持[\s\S]*?(?=，GR IIIx 支持)/,'GR III 支持 2.10 及以下，或高于 2.10（当前适配基底 2.21）');
+  copy.en.officialUpdateNotice=copy.en.officialUpdateNotice.replace(/GR III supports[\s\S]*?(?=; GR IIIx supports)/,'GR III supports 2.10 or earlier, or later than 2.10 (current adapted base: 2.21)');
+  copy.ja.officialUpdateNotice=copy.ja.officialUpdateNotice.replace(/GR III は[\s\S]*?(?=、GR IIIx は)/,'GR III は 2.10 以下、または 2.10 より新しい版（現在の対応ベース：2.21）');
  }
 }
