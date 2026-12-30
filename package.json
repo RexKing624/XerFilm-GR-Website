@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5178",
-    "build": "node scripts/prepare-studio.mjs && vite build",
+    "build": "node scripts/export-admin.mjs && node scripts/prepare-studio.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5178",
     "check:release": "node scripts/check-release.mjs",
     "test:downloads": "node scripts/test-download.mjs",
@@ -13,7 +13,7 @@
     "test:statistics": "node --test statistics/test/*.test.mjs",
     "test:photography": "node scripts/test-photography.mjs",
     "test:summary": "node --test public-summary/test/*.test.mjs",
-    "test:publisher": "node --test statistics/test/publisher.test.mjs scripts/test-promotion.mjs",
+    "test:publisher": "node --test statistics/test/publisher.test.mjs statistics/test/base-publisher.test.mjs scripts/test-promotion.mjs scripts/test-base-promotion.mjs",
     "test:seo": "node scripts/test-seo.mjs"
   },
   "dependencies": {

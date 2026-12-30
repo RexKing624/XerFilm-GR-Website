@@ -74,3 +74,13 @@ The request pins the source commit and a digest of the test pair plus old stable
 Direct workflow dispatch defaults to `dry_run: true` and performs preparation/checks/build without pushing or deploying. `npm run test:publisher` exercises API authentication, stale snapshots, duplicate clicks, origin rules, failure/retry and actual three-model BIN materialization using temporary hard links. Never click the production publication button merely to test it. Initial installation of this feature does not promote any firmware.
 
 If a dispatch remains uncertain for more than ten minutes, check the fixed workflow run list before clearing its private job record; do not bypass the lock and start another release. If a Pages deployment fails after the release commit, retry that failed deployment; the previous public site stays live until deployment succeeds.
+
+## GR IV 1.21 owner confirmation
+
+The 1.21 stable pair remains V3.12 while the exact GN Auto R8 V3.13 pair is shown as testing. Its test downloads are open, without a download password; existing encrypted test channels for other models are unchanged. The 1.11 V3.13 standard/enhanced pair is separate and is never modified by this route.
+
+Apply `0008_release_verifications.sql` before deploying the updated release service. In `/admin/`, select GR IV / HDF · 1.21 and click “校验测试包”. The authenticated service streams and verifies each pinned chunk and both complete BIN hashes against the current repository commit, alongside the committed offline startup/memory validation record. It stores a private 24-hour verification tied to that commit and candidate snapshot. A file check does not attest a camera test or dispatch a publication.
+
+After the owner tests both builds on cameras, they may check the explicit hardware-test confirmation and publish. The server requires that confirmation and a fresh matching file check. The existing workflow then independently rechecks both exact BINs, replaces only the nested 1.21 stable pair with V3.13, removes the 1.21 V3.12 parts and the pending test entry, and deploys. 1.11, III/IIIx, their test protections, shop contents and statistics are retained. No test-download password is involved in this base-specific promotion.
+
+Snapshots, checksums, duplicate-click locking, stale-commit rejection and deployment receipts still apply. The owner should refresh and recheck if the website changes or verification expires. Unit tests simulate successful promotion in an isolated directory, including the normal post-promotion download checks; production verification never clicks the owner's confirmation or publishes the candidate.

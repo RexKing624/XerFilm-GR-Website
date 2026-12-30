@@ -27,6 +27,7 @@ jobs:
       - run: npm run test:original-restore
       - run: npm run test:statistics
       - run: npm run test:summary
+      - run: npm run test:publisher
       - run: npm run build
       - run: npm run test:seo
       - uses: actions/configure-pages@v5

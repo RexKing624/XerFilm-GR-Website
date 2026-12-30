@@ -8,6 +8,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
 const save=async(p,data)=>writeFile(p,JSON.stringify(data,null,2)+'\n');
 export async function promote(root,request,password,{skipGit=false}={}){
+ if(request?.target==='latest-base')return (await import('./promote-base-release.mjs')).promoteBase(root,request,{skipGit});
  if(!request||Object.keys(request).sort().join(',')!=='confirmed,head,id,model,notes,revision,snapshot,version'||request.confirmed!==true||!uuidPattern.test(request.id)||!Object.hasOwn(releaseModels,request.model)||!validVersion(request.version)||!validNotes(request.notes)||!/^[a-f0-9]{40}$/.test(request.head)||!/^[a-f0-9]{64}$/.test(request.snapshot))throw Error('Invalid publication request');
  // A deployment can fail after its commit. A retry resumes the same verified
  // request instead of trying to promote the withdrawn test pair a second time.
